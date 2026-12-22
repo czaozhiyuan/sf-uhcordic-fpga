@@ -1,22 +1,26 @@
 \begin{table*}[t]
 \centering
-\caption{Post-Route FPGA Implementation Comparison on Xilinx 7-Series (OOC Mode, $\mathrm{WNS}\ge 0$, SAIF-Annotated Dynamic Power)}
+\caption{Post-Route OOC Comparison on \texttt{xc7z020clg400-1} Under Identical Registered I/O Boundaries ($\mathrm{WNS}\ge 0, \mathrm{WHS}\ge 0$, 16-bit Unified Mode)}
 \label{tab:comparison}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccccccccccc}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lcccccccccc}
 \toprule
-Architecture & Mode & Device & $W$ & LUTs & FFs & DSP / BRAM & Lat. (cyc) & $f_{\max}$ (MHz) & ADP (LUT$\cdot$ns) & $P_{\text{dyn}}$ (mW) & SQNR (C/H, dB) \\
+Architecture (16-bit) & LUTs & FFs & DSP/BRAM & Core Cyc. & $f_{\max}$ (MHz) & Lat. (ns) & $\mathrm{ADP}_{\text{clk}}$ & $\mathrm{ADP}_{\text{lat}}$ & $P_{100}$ (mW) & SQNR (C/H, dB) \\
 \midrule
-\textbf{SF-UHCORDIC (16b, 1L)} & Unified & xc7z020 & 16 & 776 & 336 & 0 / 0 & 8 & 112.1 & 6921 & 28.0 & 91.4 / 86.3 dB \\
-\textbf{SF-UHCORDIC (24b, 1L)} & Unified & xc7z020 & 24 & 1696 & 730 & 0 / 0 & 12 & 104.3 & 16260 & 67.0 & 137.8 / 139.2 dB \\
-Baseline 1: Std CORDIC & Unified & xc7z020 & 16 & 1910 & 1049 & 2 / 0 & 22 & 105.8 & 18051 & 60.0 & 89.5 / 88.6 dB \\
-Baseline 2: PWL-64 LUT & Unified & xc7z020 & 16 & 460 & 146 & 2 / 1 & 5 & 109.6 & 4196 & 18.0 & 89.5 / 89.3 dB \\
+A: Pre-scaled Unified CORDIC & 1924 & 1115 & 0/0 & 21 & 165.0 & 127.3 & 11659 & 244.8 & 51.0 & 88.3 / 87.9 \\
+B: PWL-64 (DSP48 + BRAM) & 462 & 179 & 2/1 & 5 & 110.0 & 45.5 & 4201 & 21.0 & 15.0 & 89.5 / 89.3 \\
+C: PWL-64 (0-DSP, 0-BRAM) & 944 & 269 & 0/0 & 5 & 107.6 & 46.5 & 8770 & 43.9 & 26.0 & 89.5 / 89.3 \\
+D: SF-UHCORDIC (CSD, 8c) & 772 & 336 & 0/0 & 8 & 109.3 & 73.2 & 7061 & 56.5 & 25.0 & 91.4 / 86.4 \\
+\textbf{E: SF-UHCORDIC (Thresh, 8c)} & 768 & 336 & 0/0 & 8 & 161.1 & 49.7 & 4767 & 38.1 & 24.0 & 91.4 / 86.4 \\
+\textbf{F: SF-UHCORDIC (Pipe-Thresh, 9c)} & 736 & 363 & 0/0 & 9 & 161.0 & 55.9 & 4571 & 41.1 & 25.0 & 91.4 / 86.4 \\
 \midrule
-[6] Verma et al. (IEEE TVLSI, 2023) & Hyp & ZedBoard (xc7z020) & 16 & nan & nan & 0.0 / 0.0 & 4 (folded) & nan & nan & nan & nan \\
-[7] Paramasivam et al. (IEEE Access, 2025) & Circ & Zynq-7000 & 16 & nan & nan & 0.0 / 0.0 & nan & nan & nan & nan & nan \\
-[8] Mehra et al. (IEEE Access, 2023) & Hyp (Softmax) & Zynq FPGA & 16 & nan & nan & nan / nan & nan & 685.0 & nan & nan & nan \\
-[9] Pre-Rot CORDIC (Electronics, 2024) & Circ (atan) & FPGA & 16 & nan & nan & 0.0 / 0.0 & nan & nan & nan & nan & nan \\
+aggarwal2016 (Circ+Hyp rotation (architecture only), --) & -- & -- & --/-- & -- & -- & -- & -- & -- & -- & -- \\
+tang2020 (Circ rotation (NR-8 sin/cos), Xilinx XCKU040-FFVA1156) & 300 & 98 & 5/-- & 3 & -- & -- & -- & -- & 31 & -- \\
+qin2022 (Circ+Hyp (RDP sin/cos and sinh/cosh) + log/sqrt, Xilinx Kintex-7 325T) & -- & -- & --/-- & 6 & -- & -- & -- & -- & 28 & sin/cos max absolute error < 3.04e-5 \\
+verma2023 (Hyp scaling-free folded (sinh/cosh), Xilinx ZedBoard) & -- & -- & --/-- & -- & -- & -- & -- & -- & -- & -- \\
+paramasivam2025 (Circ scaling-free rotation (NSF-CORDIC cell), ZC706 (XC7Z045FFG900-2)) & -- & -- & --/-- & -- & -- & -- & -- & -- & -- & -- \\
 \bottomrule
+\multicolumn{11}{l}{\scriptsize $\mathrm{ADP}_{\text{clk}}=\mathrm{LUT}\times T_{\text{clk}}$ (LUT$\cdot$ns); $\mathrm{ADP}_{\text{lat}}=\mathrm{LUT}\times\text{Lat.}$ (kLUT$\cdot$ns); $P_{100}$: SAIF-annotated estimated dynamic power at 100~MHz.}
 \end{tabular}
 \end{table*}

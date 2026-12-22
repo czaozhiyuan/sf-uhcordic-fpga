@@ -4,157 +4,133 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usetikzlibrary{arrows.meta,positioning,calc}
 
 \graphicspath{{../results/figures/}}
 
 \begin{document}
 
-\title{SF-UHCORDIC: A Scaling-Free, Multiplierless Unified Hybrid CORDIC Microarchitecture for Edge DSP and AI Acceleration on FPGAs}
+\title{A DSP- and BRAM-Free Unified CORDIC With Radix-4 Residual Recoding for Embedded FPGAs}
 
-\author{Author~Name,~\IEEEmembership{Member,~IEEE}%
-\thanks{Manuscript received \today. (Corresponding author: Author Name.)}%
-\thanks{The author is with the Department of Electronic Engineering, Affiliation, City, Country (e-mail: author@example.edu).}}
+\author{Zhiyuan~Cao%
+\thanks{Manuscript received \today. (Corresponding author: Zhiyuan Cao.)}%
+\thanks{The author is with the Department of Electronic Engineering (GitHub: \texttt{github.com/czaozhiyuan/sf-uhcordic-fpga}).}}
 
 \maketitle
 
 \begin{abstract}
-Edge embedded systems increasingly co-execute digital signal processing (DSP) workloads such as direct digital synthesis (DDS) and neural network layers such as Softmax and Tanh, demanding unified circular and hyperbolic transcendental engines without consuming scarce DSP48 or BRAM slices. This letter presents SF-UHCORDIC, a scaling-free, multiplierless, low-latency unified hybrid CORDIC microarchitecture targeting 7-Series FPGAs. By combining canonical signed-digit (CSD) range reduction, block-floating-point hyperbolic reconstruction, a 6-input LUT (LUT6)-aligned centered coarse ROM, Radix-4 Booth Z-path-free second-order Taylor micro-rotations with compile-time second-order pruning, and reduced-domain error-bias-aware rounding, the proposed 16-bit core achieves 91.44~dB circular SQNR (0.842~LSB MaxAE), 86.34~dB hyperbolic $\exp(x)$ SQNR across $[-4, 4]$, 88.11~dBc 1024-point DDS SFDR, and $1.67\times 10^{-5}$ mean Softmax probability error in 8 cycles. Post-route out-of-context (OOC) results on Xilinx \texttt{xc7z020} confirm strictly zero DSP48E1 and zero BRAM usage, reducing LUTs by 59.4\%, flip-flops by 68.0\%, latency by 2.91$\times$, area-delay product (ADP) by 61.7\%, and SAIF-annotated dynamic power by 53.3\% over a unified pipelined CORDIC baseline, while scaling to 0.784~GSPS on \texttt{xc7z020} and 1.497~GSPS on \texttt{xc7k325t} across 8 parallel lanes.
+Embedded FPGAs frequently allocate all dedicated DSP48 and Block RAM (BRAM) resources to core matrix-multiply or filtering engines, leaving transcendental function evaluation tightly constrained to distributed logic. This letter presents SF-UHCORDIC, a DSP- and BRAM-free, cycle-by-cycle mode-switchable unified circular and hyperbolic CORDIC microarchitecture. By combining exact comparator-based range reduction, a 6-input LUT (LUT6)-aligned dual-mode centered coarse ROM, Radix-4 Booth Z-path-free second-order Taylor micro-rotations with bit-width-driven second-order pruning, and reduced-domain bias-aware rounding, the proposed 8-cycle 16-bit core achieves 91.41~dB circular SQNR with a full-code-space maximum error of 0.954~LSB ($<1$~LSB across all 25,735 Q4.12 circular codes) and 86.37~dB reconstructed $\exp(x)$ SQNR over $[-4,4]$. Under identical registered out-of-context (OOC) boundaries on \texttt{xc7z020clg400-1}, the proposed 8-cycle core operates at 161.11~MHz (49.66~ns core latency) using 768 LUTs, 336 FFs, 0 DSP48E1, and 0 BRAM—reducing LUTs by 60.1\%, FFs by 69.9\%, core latency by 2.56$\times$, $\mathrm{ADP}_{\text{clk}}$ by 59.1\%, and 100~MHz SAIF-estimated dynamic power by 52.9\% versus a pre-scaled 0-DSP unified CORDIC baseline, while outperforming a 0-DSP/0-BRAM 64-segment piecewise-linear (PWL) baseline by 18.6\% in LUTs, 49.7\% in $f_{\max}$, and 45.6\% in $\mathrm{ADP}_{\text{clk}}$. Real-silicon Vivado ILA capture on an AX7020 board confirms 0 mismatches across 1,016 aligned hardware samples.
 \end{abstract}
 
 \begin{IEEEkeywords}
-CORDIC, FPGA, multiplierless, scaling-free, hyperbolic functions, Softmax, direct digital synthesis (DDS).
+CORDIC, FPGA, LUT6, multiplierless, scaling-free, hyperbolic functions, unified architecture.
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{M}{odern} edge FPGA platforms routinely integrate real-time digital signal processing (DDS, FFT twiddle generation) alongside lightweight neural network inference (Softmax, Tanh). While trigonometric ($\cos\theta, \sin\theta$) and hyperbolic ($\cosh x, \sinh x, \exp x$) evaluations share structural duality, conventional FPGA implementations face a sharp hardware tradeoff:
-\begin{itemize}
-    \item \emph{Conventional unified CORDIC} suffers from deep pipelines (18--22 cycles for 16-bit accuracy), restricted hyperbolic convergence ($|x|\le 1.118$), repeated iterations ($i=4, 13$), and DSP-consuming scale-factor compensation.
-    \item \emph{Piecewise linear (PWL) LUT} architectures achieve low latency but consume dedicated DSP48 multipliers and Block RAMs, competing directly with matrix-multiply and weight-storage resources in edge AI accelerators.
-\end{itemize}
+\IEEEPARstart{E}{mbedded} FPGA systems increasingly require both trigonometric ($\cos\theta, \sin\theta$) and hyperbolic ($\cosh r, \sinh r, \exp x$) evaluations for direct digital synthesis (DDS), spectral processing, and nonlinear neural activations. Since Volder's original algorithm~\cite{volder1959} and Walther's unified coordinate formulation~\cite{walther1971}, CORDIC has been widely adopted for multiplierless elementary function generation~\cite{meher2009}. However, conventional unified pipelined CORDIC~\cite{aggarwal2016} requires deep pipelines (18--21 iterations for 16-bit precision including repeated hyperbolic iterations $i=4,13$) and suffers from restricted hyperbolic convergence ($|x|\le 1.118$). Scaling-free CORDIC variants~\cite{maharatna2005,jaime1999,verma2023,paramasivam2025} eliminate post-rotation scale compensation via low-order Taylor approximations, while hybrid LUT/noniterative designs~\cite{tang2020,qin2022} trade latency for dedicated DSP slices or memory blocks.
 
-To resolve this tradeoff, this letter proposes \textbf{SF-UHCORDIC}, making three key contributions:
+In resource-constrained embedded FPGAs where DSP48 and BRAM tiles are reserved for primary compute kernels, achieving low-latency, cycle-by-cycle mode-switchable circular and hyperbolic evaluation strictly in distributed LUT/FF fabric remains challenging. This letter addresses that exact regime with three focused contributions:
 \begin{enumerate}
-    \item \textbf{Unified 0-DSP / 0-BRAM Microarchitecture:} A single bit \texttt{mode} reuses CSD range reduction, a 64-entry LUT6-mapped centered coarse ROM, and Radix-4 Booth Z-path-free second-order Taylor micro-rotations with automatic second-order pruning, eliminating all DSP48E1 and BRAM tiles.
-    \item \textbf{Wide-Range Block-Floating-Point Hyperbolic Support:} A unified Q4.12 input format covers $[-\pi, \pi]$ (circular) and $[-8, 8)$ (hyperbolic, encompassing $[-4, 4]$ and Softmax underflow tails) with non-overflowing Q2.14 mantissa plus 5-bit signed exponent output and exact $\cosh/\sinh/\exp$ reconstruction.
-    \item \textbf{Bit-Exact Verification and Dual-FPGA Evaluation:} Verified with 0 mismatches across 10,022 back-to-back mode-toggling vectors in Vivado \texttt{xsim}, benchmarked against fair unified CORDIC and PWL-64 baselines using post-route OOC implementation with SAIF-annotated power, scaled across 1--8 lanes on \texttt{xc7z020} and \texttt{xc7k325t}, and validated via AX7020 on-board ILA capture.
+    \item \textbf{LUT6-Native Dual-Mode Coarse Rotation with Centered Residual:} Mapping $\{\texttt{mode}, u_{[16:12]}\}$ directly to 64-entry Xilinx 7-Series \texttt{LUT6} primitives (0 BRAM, 0 mode MUX) with zero-adder MSB-inverted centering.
+    \item \textbf{Z-Path-Free Radix-4 Micro-Rotations with Static 2nd-Order Pruning:} Eliminating iterative Z-angle datapaths via Booth residual recoding and compile-time pruning of negligible second-order shifts, paired with exact 12-comparator range reduction ($k\in[-12,12]$).
+    \item \textbf{Rigorous 0-DSP/0-BRAM Validation:} Exhaustive 16-bit full-code-space accuracy proof, fair registered-OOC comparison against pre-scaled 0-DSP unified CORDIC and 0-DSP/0-BRAM PWL-64 baselines on \texttt{xc7z020}, plus AX7020 real-silicon ILA verification.
 \end{enumerate}
 
-\section{Mathematical Formulation of SF-UHCORDIC}
+\section{Mathematical Formulation and Error Analysis}
 
-\subsection{Multiplierless CSD Range Reduction and Block-Float Output}
-Both operating modes share an identical signed $\mathrm{Q}4.(W{-}4)$ input format ($W=16$: $\mathrm{Q}4.12$; $W=24$: $\mathrm{Q}4.20$).
-\begin{itemize}
-    \item \textbf{Circular mode (\texttt{mode}=0, $\theta \in [-\pi, \pi]$):} Four threshold comparators against $\pm\pi/4$ and $\pm 3\pi/4$ determine quadrant $q \in \{0,1,2,3\}$ and reduced angle $r \in [-\pi/4, \pi/4]$ with zero multipliers.
-    \item \textbf{Hyperbolic mode (\texttt{mode}=1, $x \in [-8, 8)$):} Decompose $x = k\ln 2 + r$, where $k = \operatorname{round}(x/\ln 2) \in [-12, 11]$ is obtained using a 6-term CSD shift-add approximation $1/\ln 2 \approx 1 + 2^{-1} - 2^{-4} + 2^{-7} - 2^{-9} - 2^{-12}$, and $k\ln 2$ is fetched from a 24-entry constant table so $|r| \le \frac{\ln 2}{2} \approx 0.3466$.
-\end{itemize}
-Exploiting unified even/odd symmetry ($\cos(-u)=\cos u, \sin(-u)=-\sin u$ and $\cosh(-u)=\cosh u, \sinh(-u)=-\sinh u$), the frontend computes $u = |r| \in [0, \pi/4]$ and sign flag $s_r = \mathbb{I}(r<0)$, halving the LUT domain for both modes.
+\subsection{Exact Comparator Range Reduction and Hyperbolic Output}
+Both modes share a signed $\mathrm{Q}4.12$ input ($[-8, 8)$). For circular mode ($\texttt{mode}=0$, $\theta\in[-\pi,\pi]$), four constant threshold comparators against $\pm\pi/4$ and $\pm 3\pi/4$ yield quadrant $q\in\{0,1,2,3\}$ and $r\in[-\pi/4,\pi/4]$. For hyperbolic mode ($\texttt{mode}=1$, $x\in[-8,8)$), rather than approximating $1/\ln 2$ with a shift-add multiplier—which introduces boundary rounding violations—we extract $k=\operatorname{round}(x/\ln 2)\in[-12,12]$ directly via 12 parallel fixed-point comparators of $|x|$ against exact thresholds $t_i = \operatorname{round}((i+\frac{1}{2})\ln 2 \cdot 2^{12})$ ($i=0,\dots,11$), followed by a 25-entry $k\ln 2$ table lookup. Exhaustive verification over all 65,536 Q4.12 codes confirms zero boundary violations, strictly guaranteeing $|r|=|x-k\ln 2| \le \frac{\ln 2}{2} + \frac{1}{2}\mathrm{LSB}_{\text{in}} = 0.346687$.
 
-To prevent fixed-point overflow ($\exp(4)\approx 54.60$) while preserving $>70$~dB SQNR in 16-bit Q2.14, the hyperbolic core outputs the reduced mantissa $(\cosh r, \sinh r)$ together with the 5-bit signed exponent $k$. Exact full-range reconstruction requires only bit shifts and additions:
+Exploiting unified even/odd symmetry ($\cos/\cosh$ even, $\sin/\sinh$ odd), the frontend outputs $u=|r|\in[0,\pi/4]$ and $s_r=\mathbb{I}(r<0)$. In hyperbolic mode, the core outputs the \emph{reduced-domain hyperbolic pair with a shared range-reduction exponent}, $(\cosh r, \sinh r, k)$, in Q2.14 plus 5-bit signed $k$. Full-range $\exp(x)=2^k(\cosh r+\sinh r)$ and $\cosh x/\sinh x = \frac{1}{2}(2^k e^r \pm 2^{-k} e^{-r})$ follow via downstream shifts/additions without overflowing Q2.14.
+
+\subsection{Centered Coarse LUT, Radix-4 Recoding, and Error Budget}
+The top $M=5$ fractional bits of $u$ index a centered coarse angle $\theta_c=(\mathrm{idx}+\frac{1}{2})2^{-M}$. The signed residual $\delta = u - \theta_c \in [-2^{-6}, 2^{-6})$ is formed by inverting only the MSB of the remaining $F_{\text{int}}-M=12$ bits (zero adders). $\delta$ is recoded into $K=4$ Radix-4 Booth digits $d_k\in\{-2,-1,0,+1,+2\}$ at weights $j_k = M+2k \in \{7,9,11,13\}$. Each stage executes a scaling-free second-order Taylor rotation by $\alpha_k = d_k 2^{-j_k}$:
 \begin{align}
-    e^x &= 2^k(\cosh r + \sinh r), \quad e^{-x} = 2^{-k}(\cosh r - \sinh r), \\
-    \cosh x &= \tfrac{1}{2}(e^x + e^{-x}), \qquad \sinh x = \tfrac{1}{2}(e^x - e^{-x}).
+    x_k &= x_{k-1} - \mu\frac{\alpha_k^2}{2}x_{k-1} - \mu\alpha_k y_{k-1}, \\
+    y_k &= y_{k-1} - \mu\frac{\alpha_k^2}{2}y_{k-1} + \alpha_k x_{k-1},
 \end{align}
+with $\mu=+1$ (circular) and $\mu=-1$ (hyperbolic). Because $|d_k|\in\{0,1,2\}$, all multiplications collapse to hardwired shifts.
 
-\subsection{Centered Coarse LUT and Radix-4 Z-Path-Free Micro-Rotations}
-Let the top $M$ fractional bits of $u$ index a coarse angle centered at $\theta_c = (\mathrm{idx} + \frac{1}{2})2^{-M}$. The signed residual $\delta = u - \theta_c \in [-2^{-(M+1)}, 2^{-(M+1)})$ is generated with zero adders by inverting only the MSB of the remaining fractional bits. Centering halves $|\delta|$, cutting third-order truncation error by $8\times$ and fourth-order scaling error by $16\times$.
+Total output error combines range-reduction quantization, ROM quantization, finite Radix-4 residual truncation ($\le 2^{-(M+2K+1)} = 2^{-14}$ for $M=5,K=4$), local Taylor remainder ($|\alpha_k|^3/6 \le 6.36\times 10^{-7}$ for circular; $|\sinh\alpha_k-\alpha_k|\le \frac{|\alpha_k|^3}{6}\cosh(2^{-6})$ for hyperbolic), second-order pruning (for $2j_k-1 > F_{\text{int}}=17$, automatically pruning stages $k=3,4$ to single shift-adds), shift truncation, and final rounding. Because finite residual encoding ($\sim 2^{-14}$) dominates over local Taylor terms, we validate global accuracy by exhaustive 16-bit code-space evaluation rather than local bounds alone. Finally, folding calibrated per-(mode, channel) static rounding biases ($b_{c,x}=b_{c,y}=-1$, $b_{h,x}=b_{h,y}=0$ in $F_{\text{int}}$ LSBs) into pruned stage $k=4$ before quadrant negation improves exhaustive circular SQNR by $+0.82$~dB over standard round-to-nearest (90.59 to 91.41~dB) and pushes full-domain MaxAE below 1~LSB (from 1.106 to 0.954~LSB).
 
-Instead of iterating a Z-angle datapath with $\arctan(2^{-j})$, $\delta$ is recoded into $K$ Radix-4 Booth digits $d_k \in \{-2,-1,0,+1,+2\}$ at bit weights $j_k = M + 2k$ ($k=1,\dots,K$). Each stage applies a scaling-free second-order Taylor rotation by the exact binary angle $\alpha_k = d_k 2^{-j_k}$:
-\begin{align}
-    x_{k} &= x_{k-1} - \mu \frac{\alpha_k^2}{2} x_{k-1} - \mu \alpha_k y_{k-1}, \\
-    y_{k} &= y_{k-1} - \mu \frac{\alpha_k^2}{2} y_{k-1} + \alpha_k x_{k-1},
-\end{align}
-where $\mu=+1$ for circular and $\mu=-1$ for hyperbolic modes. Because $|d_k| \in \{0,1,2\}$, both $\alpha_k$ and $\alpha_k^2/2$ reduce to pure hardwired shifts ($j_k$ or $j_k-1$ for first-order; $2j_k+1$ or $2j_k-1$ for second-order).
-
-Since $\alpha_k$ is exact, no Z-path is required. Accuracy is governed by the third-order Taylor remainder $|\sin\alpha_k - \alpha_k| \le |\alpha_k|^3/6$ and fourth-order scaling error $|\sqrt{(1-\alpha_k^2/2)^2+\alpha_k^2}-1| \approx \alpha_k^4/8$. For $M=5$ ($|\delta|\le 2^{-6}$), the worst-case third-order error is $6.36\times 10^{-7} \ll \frac{1}{2}\mathrm{LSB}_{14}$ ($3.05\times 10^{-5}$), guaranteeing scaling-free sub-LSB convergence. Furthermore, whenever $2j_k - 1 > F_{\text{int}}$ (internal fractional width $F_{\text{out}} + G$), the second-order term is pruned at compile time, reducing later stages to a single shift-add per channel.
-
-\subsection{Reduced-Domain Error-Bias-Aware Rounding}
-Repeated arithmetic right shifts introduce a slight negative DC bias. Because quadrant reconstruction may negate outputs, static per-(mode, channel) rounding biases $(b_{c,x}, b_{c,y}, b_{h,x}, b_{h,y})$ are calibrated offline and folded into the final pruned micro-rotation stage \emph{before} sign/quadrant inversion, improving 16-bit circular SQNR by $+3.49$~dB (from 87.95~dB to 91.44~dB) at zero extra latency.
-
-\section{Low-Complexity Hardware Microarchitecture}
+\section{Hardware Microarchitecture}
 
 \begin{figure}[t]
 \centering
 \resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}[
     font=\footnotesize\sffamily,
-    block/.style={draw, rounded corners=2pt, minimum height=0.85cm, align=center, fill=blue!7, line width=0.6pt},
-    reg/.style={draw, fill=orange!15, minimum width=0.18cm, minimum height=0.85cm, inner sep=0pt, line width=0.5pt},
+    block/.style={draw, rounded corners=2pt, minimum height=0.88cm, align=center, fill=blue!7, line width=0.6pt},
     arr/.style={-{Stealth[length=2mm]}, line width=0.65pt}
 ]
-    \node[block, minimum width=1.6cm] (rr) {CSD Range\\Reduction\\(2 cyc)};
-    \node[block, right=0.35cm of rr, minimum width=1.8cm, fill=green!10] (lut) {64$\times$1 LUT6\\Coarse ROM\\+ Booth (1 cyc)};
-    \node[block, right=0.35cm of lut, minimum width=1.9cm] (mr1) {Radix-4 Stages\\$k=1,2$ (2nd-Ord.)\\(2 cyc)};
-    \node[block, right=0.35cm of mr1, minimum width=1.9cm, fill=blue!4] (mr2) {Pruned Stages\\$k=3,4$ + Bias\\(2 cyc)};
-    \node[block, right=0.35cm of mr2, minimum width=1.6cm, fill=orange!10] (out) {Swap/Neg\\Quad. Rec.\\(1 cyc)};
+    \node[block, minimum width=1.85cm] (rr) {12-Comp. Exact\\Range Red.\\(2 cyc)};
+    \node[block, right=0.30cm of rr, minimum width=1.85cm, fill=green!10] (lut) {64$\times$1 LUT6\\Coarse ROM\\+ Booth (1 cyc)};
+    \node[block, right=0.30cm of lut, minimum width=1.85cm] (mr1) {Radix-4 Stages\\$k=1,2$ (2nd-Ord.)\\(2 cyc)};
+    \node[block, right=0.30cm of mr1, minimum width=1.85cm, fill=blue!4] (mr2) {Pruned Stages\\$k=3,4$ + Bias\\(2 cyc)};
+    \node[block, right=0.30cm of mr2, minimum width=1.55cm, fill=orange!10] (out) {Swap/Neg\\Quad. Rec.\\(1 cyc)};
 
-    \draw[arr] ($(rr.west)-(0.65,0)$) node[left, align=right]{$\theta_{\text{in}}$\\\texttt{mode}} -- (rr.west);
+    \draw[arr] ($(rr.west)-(0.55,0)$) node[left, align=right]{$\theta_{\text{in}}$\\\texttt{mode}} -- (rr.west);
     \draw[arr] (rr.east) -- node[above, font=\scriptsize]{$u$} (lut.west);
     \draw[arr] (lut.east) -- node[above, font=\scriptsize]{$x_0,y_0,d_k$} (mr1.west);
     \draw[arr] (mr1.east) -- (mr2.west);
     \draw[arr] (mr2.east) -- (out.west);
-    \draw[arr] (out.east) -- ($(out.east)+(0.65,0)$) node[right, align=left]{$x_{\text{out}}, y_{\text{out}}$\\$k_{\text{out}}$};
-
-    % Bypass control bus
-    \draw[arr, dashed, draw=gray!80!black] (rr.south) -- ++(0,-0.32) -| node[pos=0.25, below, font=\scriptsize]{Ctrl pipe: \texttt{mode}, $s_r$, $q$, $k$} (out.south);
+    \draw[arr] (out.east) -- ($(out.east)+(0.55,0)$) node[right, align=left]{$x_{\text{out}}, y_{\text{out}}$\\$k_{\text{out}}$};
+    \draw[arr, dashed, draw=gray!80!black] (rr.south) -- ++(0,-0.28) -| node[pos=0.25, below, font=\scriptsize]{Control pipeline: \texttt{mode}, $s_r$, $q$, $k$} (out.south);
 \end{tikzpicture}%
 }
-\caption{Proposed 8-cycle 16-bit SF-UHCORDIC pipeline ($M=5, K=4, G=3$). All blocks enforce \texttt{use\_dsp="no"} and \texttt{rom\_style="distributed"}.}
+\caption{Proposed 8-cycle 16-bit SF-UHCORDIC pipeline (Config E: $M=5, K=4, G=3$, \texttt{use\_dsp="no"}, \texttt{rom\_style="distributed"}).}
 \label{fig:arch}
 \end{figure}
 
-Fig.~\ref{fig:arch} illustrates the 8-cycle 16-bit pipeline ($M=5, K=4, G=3$, $F_{\text{int}}=17$). Key FPGA-oriented microarchitectural optimizations include:
+Fig.~\ref{fig:arch} depicts the 8-cycle 16-bit pipeline (Config E). Three microarchitectural decisions drive efficiency on 7-Series FPGAs:
 \begin{enumerate}
-    \item \textbf{LUT6-Native Dual-Mode ROM:} Concatenating $\{\texttt{mode}, u_{[F_{\text{int}}-1 : F_{\text{int}}-5]}\}$ yields a 6-bit address (64 entries), mapping each output bit of $(x_0, y_0)$ directly onto a single Xilinx 7-Series \texttt{LUT6} primitive with zero mode-selection MUXes and zero BRAM.
-    \item \textbf{Collapsed Output Stage:} Folding the rounding bias into Stage $K$ (where second-order terms are already pruned) and collapsing symmetry $s_r$ with quadrant $q$ into a single swap MUX and single conditional negation eliminates three cascaded carry chains on the output critical path.
-    \item \textbf{Multi-Lane Scalability:} A parameterized wrapper (\texttt{LANES} $\in \{1,2,4,8\}$) instantiates independent cores with registered I/O boundaries for clean out-of-context (OOC) timing closure. For the 24-bit ablation ($M=6, K=8, G=4$), latency scales cleanly to 12 cycles with 128-entry distributed ROMs.
+    \item \textbf{Frontend Critical-Path Elimination:} Replacing a 6-term CSD adder chain (18 logic levels, 10 \texttt{CARRY4}s, 109.3~MHz) with 12 parallel 16-bit comparators and a 4-bit thermometer encoder boosts post-route $f_{\max}$ by $+47.3\%$ to 161.1~MHz without adding latency.
+    \item \textbf{LUT6-Aligned Dual-Mode ROM:} Address $\{\texttt{mode}, u_{[16:12]}\}$ has 6 bits (64 entries), mapping directly to one \texttt{LUT6} per bit with zero BRAM and zero mode MUX.
+    \item \textbf{Collapsed Output Stage:} Bias addition is folded into pruned stage $k=4$, collapsing symmetry $s_r$ and quadrant $q$ into a single swap MUX and single carry chain.
 \end{enumerate}
 
 \section{Experimental Results and Comparative Analysis}
 
-\subsection{Bit-Exact Accuracy and Downstream Application Benchmarks}
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig2_accuracy_and_apps.pdf}
-\caption{16-bit SF-UHCORDIC accuracy and application benchmarks: (a) reduced-domain absolute error distribution showing $+3.49$~dB circular SQNR gain from bias-aware rounding; (b) 1024-point DDS spectrum at prime bin 23 (SFDR $= 88.11$~dBc, SQNR $= 91.37$~dB); (c) 16-class Softmax max-probability error over 1000 logit vectors (mean $1.67\times 10^{-5}$, KL $= 6.2\times 10^{-5}$).}
-\label{fig:acc_apps}
+\includegraphics[width=\textwidth]{fig2_ablation_and_tradeoff.pdf}
+\caption{16-bit SF-UHCORDIC evaluation: (a) exhaustive 25,735-code 3-way circular rounding ablation showing Bias-Aware rounding achieves 0.954~LSB MaxAE ($<1$~LSB); (b) 1024-pt DDS spectrum (88.1~dBc SFDR, 82.6~dB end-to-end ideal-phase SQNR); (c) 0-DSP/0-BRAM hardware comparison on \texttt{xc7z020} normalized to Config E.}
+\label{fig:results}
 \end{figure*}
 
-The Verilog-2001 RTL was verified in Vivado 2020.2 \texttt{xsim} against the pure-integer Python golden model over 10,022 boundary and back-to-back random \texttt{mode}-toggling vectors, achieving \textbf{0 mismatches} on both 16-bit and 24-bit cores. As shown in Fig.~\ref{fig:acc_apps}, the 16-bit core achieves 91.44~dB circular SQNR (0.842~LSB MaxAE) and 86.34~dB reconstructed $\exp(x)$ SQNR across $[-4, 4]$, while the 24-bit ablation achieves 137.79~dB circular and 139.18~dB hyperbolic SQNR. In downstream benchmarks, the 16-bit core delivers 88.11~dBc SFDR on 1024-point DDS, 96.26~dB SQNR on Tanh ($[-4,4]$), and $1.67\times 10^{-5}$ mean max-probability error ($6.2\times 10^{-5}$ KL divergence) on 16-class Softmax.
+\subsection{Exhaustive Accuracy, Application Benchmarks, and Silicon ILA}
+All RTL variants (Config D, E, F) were verified in Vivado 2020.2 \texttt{xsim} over 10,022 boundary and back-to-back random \texttt{mode}-toggling vectors with \textbf{0 mismatches}. Exhaustive evaluation over all 25,735 Q4.12 circular codes yields 91.41~dB SQNR and 0.954~LSB MaxAE (Fig.~\ref{fig:results}a); over all 32,769 hyperbolic codes in $[-4,4]$, mantissa SQNR is 87.26~dB and reconstructed $\exp(x)$ SQNR is 86.37~dB (max relative error $0.0144\%$). On 1024-point DDS across prime bins $\{17,23,53,101\}$, the core achieves 88.11~dBc SFDR, 91.37~dB quantized-input SQNR, and 82.62~dB end-to-end ideal-phase SQNR (Fig.~\ref{fig:results}b). Model-level downstream evaluation (FP64 normalization division) yields $1.67\times 10^{-5}$ mean max-probability error on 16-class Softmax and 96.26~dB SQNR on Tanh.
 
-\subsection{Post-Route Horizontal Comparison on Zynq-7020}
-All designs were implemented in Vivado 2020.2 Non-Project mode (\texttt{synth\_design} through \texttt{route\_design}) under identical OOC constraints with automated bisection to lock $\mathrm{WNS} \ge 0$~ns and SAIF-annotated switching activity for dynamic power. Table~\ref{tab:comparison} summarizes the comparison against two fair local unified baselines (sharing identical range reduction and $\mathrm{Q}4.12/\mathrm{Q}2.14$ ports) and 2023--2026 SOTA slots.
+For hardware validation, an AX7020 (\texttt{xc7z020clg400-1}, 50~MHz onboard clock, full I/O, $\mathrm{WNS}=+8.084$~ns, $\mathrm{WHS}=+0.037$~ns) bitstream with Vivado \texttt{hw\_ila\_1} was flashed via Digilent JTAG. Capturing 1,024 samples spanning 256 unique circular ($[-3.125, 3.101]$) and 256 unique hyperbolic ($[-4, 3.969]$) sweep points confirmed \textbf{1,016 / 1,016 aligned silicon samples with 0 mismatches}.
+
+\subsection{Unified 6-Config Post-Route Comparison on Zynq-7020}
+To ensure strict fairness, all six 16-bit configurations share an identical registered-I/O wrapper (\texttt{ooc\_unified\_wrapper}, adding 1 input boundary cycle, zero unconstrained inputs), identical Vivado 2020.2 Non-Project \texttt{synth\_design}--\texttt{route\_design} flow, verified setup ($\mathrm{WNS}\ge 0$) and hold ($\mathrm{WHS}\ge 0$), and SAIF-annotated estimated dynamic power at a common 100~MHz clock ($P_{100}$). Table~\ref{tab:comparison} reports all six local implementations alongside verified published metrics from~\cite{aggarwal2016,tang2020,qin2022,verma2023,paramasivam2025}.
 
 \input{../results/tables/comparison_table.tex}
 
-Compared to the traditional 16-bit unified CORDIC baseline (22 cycles, 2 DSP48E1), our 16-bit SF-UHCORDIC reduces LUTs by \textbf{59.4\%} (776 vs.\ 1,910), FFs by \textbf{68.0\%} (336 vs.\ 1,049), latency by \textbf{2.91$\times$} (71.35~ns vs.\ 207.92~ns), ADP by \textbf{61.7\%}, and dynamic power by \textbf{53.3\%} (28.0~mW vs.\ 60.0~mW), while eliminating all DSP48E1 slices and improving circular SQNR by $+1.98$~dB. Compared to PWL-64 (which consumes 2 DSP48E1 and 1 BRAM tile per lane), SF-UHCORDIC preserves 100\% of DSP/BRAM resources with higher circular SQNR and $f_{\max}$. Notably, even our 24-bit SF-UHCORDIC (1,696 LUTs, 0 DSP, 12 cycles, $>137$~dB SQNR) requires fewer LUTs, fewer FFs, and nearly half the latency of the 16-bit standard CORDIC.
-
-\subsection{Dual-FPGA Multi-Lane Scalability and On-Board Verification}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{fig3_dual_fpga_scalability.pdf}
-\caption{Post-route OOC multi-lane scalability of 16-bit SF-UHCORDIC across $L \in \{1,2,4,8\}$ lanes on \texttt{xc7z020clg400-1} and \texttt{xc7k325tffg900-2}: (a) peak throughput (GSPS); (b) dynamic power (mW).}
-\label{fig:scalability}
-\end{figure*}
-
-Fig.~\ref{fig:scalability} shows near-linear throughput scaling across $L \in \{1,2,4,8\}$ lanes on both \texttt{xc7z020clg400-1} (reaching 0.784~GSPS at 6,119~LUTs, 183.0~mW, 233.3~pJ/op) and \texttt{xc7k325tffg900-2} (reaching 1.497~GSPS at 6,094~LUTs, 359.0~mW, 239.9~pJ/op, 245.6~MSPS/kLUT), maintaining 0~DSP48E1 and 0~BRAM across all configurations. Finally, a full-I/O wrapper with on-chip angle sweep stimulus and Vivado ILA (\texttt{hw\_ila\_1}, 1024-sample depth) was programmed onto the AX7020 (\texttt{xc7z020clg400-1}, 50~MHz onboard oscillator) via Digilent JTAG. Automated capture and 8-cycle latency alignment verified \textbf{1,016 / 1,016 real silicon samples} (504 circular $[-\pi,\pi]$ + 512 hyperbolic $[-4,4]$) with \textbf{0 hardware mismatches} against the bit-exact Python model.
+Three key insights emerge from Table~\ref{tab:comparison} and Fig.~\ref{fig:results}c:
+\begin{enumerate}
+    \item \textbf{vs.\ Strong 0-DSP Traditional Baseline (Config A):} Even after pre-scaling removes both post-rotation DSP48 multipliers from unified CORDIC, Config E cuts LUTs by \textbf{60.1\%} (768 vs.\ 1,924), FFs by \textbf{69.9\%} (336 vs.\ 1,115), core latency by \textbf{2.56$\times$} (49.66 vs.\ 127.26~ns), $\mathrm{ADP}_{\text{clk}}$ by \textbf{59.1\%}, $\mathrm{ADP}_{\text{lat}}$ by \textbf{6.42$\times$}, and $P_{100}$ by \textbf{52.9\%}, with $+3.1$~dB higher circular SQNR (trading $-1.5$~dB in $\exp$ SQNR).
+    \item \textbf{vs.\ PWL-64 With and Without Dedicated Resources (Configs B & C):} When DSP48 and BRAM are available (Config B), PWL-64 is smaller and lower-power (462 LUTs, 2 DSP, 1 BRAM). However, under the target \textbf{0-DSP / 0-BRAM constraint (Config C)}, PWL-64 expands to 944 LUTs at 107.6~MHz; Config E outperforms it by \textbf{18.6\% fewer LUTs}, \textbf{49.7\% higher $f_{\max}$}, \textbf{45.6\% lower $\mathrm{ADP}_{\text{clk}}$}, lower $P_{100}$ (24 vs.\ 26~mW), and $+1.9$~dB higher circular SQNR.
+    \item \textbf{Frontend Optimization & Scaling (Configs D, E, F):} Threshold comparison (E) beats CSD (D) by $+47.3\%$ in $f_{\max}$ and $-32.5\%$ in $\mathrm{ADP}_{\text{clk}}$ while eliminating all range-reduction counterexamples. Adding a 3rd frontend stage (F, 9 cycles) saturates at 161.0~MHz, confirming that Config E already shifts the critical path out of the frontend. Replicating Config D/E across 8 parallel lanes scales linearly with 0 DSP/BRAM, reaching 0.784~GSPS on \texttt{xc7z020} and 1.497~GSPS on \texttt{xc7k325tffg900-2} (and 137.8/139.2~dB SQNR in a 24-bit 12-cycle ablation at 1,696 LUTs).
+\end{enumerate}
 
 \section{Conclusion}
-This letter presented SF-UHCORDIC, a multiplierless, scaling-free unified hybrid CORDIC microarchitecture requiring zero DSP48E1 and zero BRAM tiles. By unifying CSD range reduction, block-floating-point hyperbolic reconstruction, LUT6-aligned centered coarse lookup, and Radix-4 Z-path-free second-order Taylor micro-rotations, SF-UHCORDIC achieves over 91~dB circular and 86~dB hyperbolic SQNR in 8 cycles, delivering up to $2.91\times$ lower latency and $61.7\%$ lower ADP than unified CORDIC while scaling efficiently to multi-lane edge and mid-range FPGAs.
+This letter presented SF-UHCORDIC, a DSP- and BRAM-free unified circular/hyperbolic CORDIC microarchitecture for embedded FPGAs. Under strict unified registered-OOC evaluation on \texttt{xc7z020}, the 8-cycle threshold-reduced core achieves 161.1~MHz, 0.954~LSB exhaustive circular MaxAE, and 0-mismatch AX7020 silicon verification, outperforming both pre-scaled 0-DSP unified CORDIC and 0-DSP/0-BRAM PWL-64 across LUTs, $\mathrm{ADP}_{\text{clk}}$, 100~MHz dynamic power, and circular accuracy.
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{10}
 \bibitem{volder1959} J.~E. Volder, ``The CORDIC trigonometric computing technique,'' \emph{IRE Trans. Electron. Comput.}, vol.~EC-8, no.~3, pp.~330--334, Sep. 1959.
 \bibitem{walther1971} J.~S. Walther, ``A unified algorithm for elementary functions,'' in \emph{Proc. Spring Joint Comput. Conf.}, 1971, pp.~379--385.
 \bibitem{maharatna2005} K.~Maharatna, S.~Banerjee, E.~Grass, M.~Krstic, and A.~Troya, ``Modified virtually scaling-free adaptive CORDIC rotator algorithm and architecture,'' \emph{IEEE Trans. Circuits Syst. Video Technol.}, vol.~15, no.~11, pp.~1463--1474, Nov. 2005.
 \bibitem{jaime1999} F.~J. Jaime, M.~A. S{\'a}nchez, J.~Hormigo, J.~Villalba, and E.~L. Zapata, ``Enhanced scaling-free CORDIC,'' \emph{IEEE Trans. Circuits Syst. I, Reg. Papers}, vol.~57, no.~7, pp.~1654--1662, Jul. 2010.
 \bibitem{meher2009} P.~K. Meher, J.~Valls, T.-B. Juang, K.~Sridharan, and K.~Maharatna, ``50 years of CORDIC: Algorithms, architectures, and applications,'' \emph{IEEE Trans. Circuits Syst. I, Reg. Papers}, vol.~56, no.~9, pp.~1893--1907, Sep. 2009.
+\bibitem{aggarwal2016} S.~Aggarwal, P.~K.~Meher, and K.~Khare, ``Concept, design, and implementation of reconfigurable CORDIC,'' \emph{IEEE Trans. Very Large Scale Integr. (VLSI) Syst.}, vol.~24, no.~4, pp.~1588--1592, Apr. 2016.
+\bibitem{tang2020} W.~Tang and F.~Xu, ``A noniterative radix-8 CORDIC algorithm with low latency and high efficiency,'' \emph{Electronics}, vol.~9, no.~9, Art.~no.~1521, Sep. 2020.
+\bibitem{qin2022} M.~Qin, T.~Liu, B.~Hou, Y.~Gao, Y.~Yao, and H.~Sun, ``A low-latency RDP-CORDIC algorithm for real-time signal processing of edge computing devices in smart grid cyber-physical systems,'' \emph{Sensors}, vol.~22, no.~19, Art.~no.~7489, Oct. 2022.
 \bibitem{verma2023} A.~Verma, K.~Kiyawat, B.~P.~Das, and P.~K.~Meher, ``An efficient scaling-free folded hyperbolic CORDIC design using a novel low-complexity power-of-2 Taylor series approximation,'' \emph{IEEE Trans. Very Large Scale Integr. (VLSI) Syst.}, vol.~31, no.~8, pp.~1167--1177, Aug. 2023.
-\bibitem{paramasivam2025} C.~Paramasivam, S.~S.~Chauhan, V.~Meena, \emph{et al.}, ``Enhanced performance of new scaling-free CORDIC for memory-based fast Fourier transform architecture,'' \emph{IEEE Access}, vol.~13, pp.~19828--19844, 2025.
-\bibitem{mehra2023} A.~Mehra \emph{et al.}, ``An empirical evaluation of enhanced performance Softmax function in deep learning,'' \emph{IEEE Access}, 2023.
-\bibitem{electronics2024} ``A low-latency CORDIC algorithm based on pre-rotation and its application on computation of arctangent function,'' \emph{Electronics}, vol.~13, Jun. 2024.
+\bibitem{paramasivam2025} C.~Paramasivam \emph{et al.}, ``Enhanced performance of new scaling-free CORDIC for memory-based fast Fourier transform architecture,'' \emph{IEEE Access}, vol.~13, pp.~19828--19844, 2025.
 \end{thebibliography}
 
 \end{document}

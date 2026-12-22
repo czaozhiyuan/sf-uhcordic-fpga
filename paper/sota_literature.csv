@@ -1,5 +1,6 @@
 Paper_Ref,Modes_Supported,FPGA_Device,Bit_Width,LUTs,FFs,DSP48,BRAM,Latency_Cycles,Fmax_MHz,Power_mW,Accuracy_Metric,ADP_LUT_ns,Throughput_Density
-"[6] Verma et al. (IEEE TVLSI, 2023)",Hyp,ZedBoard (xc7z020),16,N/A,N/A,0,0,4 (folded),N/A,N/A,N/A,N/A,N/A
-"[7] Paramasivam et al. (IEEE Access, 2025)",Circ,Zynq-7000,16,N/A,N/A,0,0,N/A,N/A,N/A,N/A,N/A,N/A
-"[8] Mehra et al. (IEEE Access, 2023)",Hyp (Softmax),Zynq FPGA,16,N/A,N/A,N/A,N/A,N/A,685,N/A,N/A,N/A,N/A
-"[9] Pre-Rot CORDIC (Electronics, 2024)",Circ (atan),FPGA,16,N/A,N/A,0,0,N/A,N/A,N/A,N/A,N/A,N/A
+aggarwal2016,Circ+Hyp rotation (architecture only),-,-,-,-,-,-,-,-,-,-,-,-
+tang2020,Circ rotation (NR-8 sin/cos),Xilinx XCKU040-FFVA1156,16,300,98,5,-,3,-,31,-,-,-
+qin2022,Circ+Hyp (RDP sin/cos and sinh/cosh) + log/sqrt,Xilinx Kintex-7 325T,16,-,-,-,-,6,-,28,sin/cos max absolute error < 3.04e-5,-,-
+verma2023,Hyp scaling-free folded (sinh/cosh),Xilinx ZedBoard,-,-,-,-,-,-,-,-,-,-,-
+paramasivam2025,Circ scaling-free rotation (NSF-CORDIC cell),ZC706 (XC7Z045FFG900-2),16,-,-,-,-,-,-,-,-,-,-

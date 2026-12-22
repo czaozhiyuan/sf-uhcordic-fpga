@@ -1,6 +1,50 @@
-# Verified 2023-2025 SOTA References (Strict Anti-Fabrication Policy: Unverified numeric cells marked N/A)
+% Paper_Ref matches the bibitem key. A dash means unverified, including any zero.
+% Only the selected core is tabulated. Power is dynamic where separated.
+% ADP = LUTs * 1000 / Fmax_MHz (LUT ns). Density = MSPS / (LUTs / 1000).
+% Both require verified LUTs and Fmax. Density also requires a known sample rate
+% (Fmax_MHz / initiation interval for a single lane). No row meets both gates.
 
-\bibitem{verma2023} A.~Verma, K.~Kiyawat, B.~P.~Das, and P.~K.~Meher, ``An efficient scaling-free folded hyperbolic CORDIC design using a novel low-complexity power-of-2 Taylor series approximation,'' \emph{IEEE Trans. Very Large Scale Integr. (VLSI) Syst.}, vol.~31, no.~8, pp.~1167--1177, Aug. 2023.
-\bibitem{paramasivam2025} C.~Paramasivam, S.~S.~Chauhan, V.~Meena, \emph{et al.}, ``Enhanced performance of new scaling-free CORDIC for memory-based fast Fourier transform architecture,'' \emph{IEEE Access}, vol.~13, pp.~19828--19844, 2025.
-\bibitem{mehra2023} A.~Mehra \emph{et al.}, ``An empirical evaluation of enhanced performance Softmax function in deep learning,'' \emph{IEEE Access}, 2023.
-\bibitem{electronics2024} ``A low-latency CORDIC algorithm based on pre-rotation and its application on computation of arctangent function,'' \emph{Electronics}, vol.~13, Jun. 2024.
+\bibitem{aggarwal2016}
+S.~Aggarwal, P.~K.~Meher, and K.~Khare, ``Concept, design, and implementation of reconfigurable CORDIC,'' \emph{IEEE Trans. Very Large Scale Integr. (VLSI) Syst.}, vol.~24, no.~4, pp.~1588--1592, Apr. 2016, doi: 10.1109/TVLSI.2015.2445855.
+% https://doi.org/10.1109/TVLSI.2015.2445855
+% https://scispace.com/papers/concept-design-and-implementation-of-reconfigurable-cordic-6q2kk6b5pn
+% Abstract, design 1 only (rotation). Architecture reference only. No FPGA
+% target or implementation figures verified for this variant.
+
+\bibitem{tang2020}
+W.~Tang and F.~Xu, ``A noniterative radix-8 CORDIC algorithm with low latency and high efficiency,'' \emph{Electronics}, vol.~9, no.~9, Art.~no.~1521, Sep. 2020, doi: 10.3390/electronics9091521.
+% https://www.mdpi.com/2079-9292/9/9/1521
+% Sec. 4, Table 2, NR-8 row: 16-bit precision, 300 CLB LUTs, 98 FFs,
+% 5 DSPs, 3 clocks. Dynamic 0.031 W = 31 mW. Static 0.478 W excluded.
+% 250 MHz is the working clock (WNS +0.302 ns), not reported Fmax.
+% Figs. 6-7 plot maximum absolute error and RMSE against rounded MATLAB
+% results. No values digitized. UltraScale DSPs counted as DSP48E2 per AMD:
+% https://docs.amd.com/r/en-US/conversion-methodology/DSP-Slice-Architecture
+
+\bibitem{qin2022}
+M.~Qin, T.~Liu, B.~Hou, Y.~Gao, Y.~Yao, and H.~Sun, ``A low-latency RDP-CORDIC algorithm for real-time signal processing of edge computing devices in smart grid cyber-physical systems,'' \emph{Sensors}, vol.~22, no.~19, Art.~no.~7489, Oct. 2022, doi: 10.3390/s22197489.
+% https://www.mdpi.com/1424-8220/22/19/7489
+% Performance Testing and Analysis, Table 6, proposed: 16-bit fixed point,
+% 1438 LUTs + FF combined, ROM 12 x 16 (no BRAM count), 5 iterations,
+% 28 mW (power type unspecified, do not compare directly to dynamic power).
+% Table 7 and accompanying text: first sin/cos result 60 ns at 100 MHz
+% gives 60 / 10 = 6 clock periods. This is neither II nor an Fmax test.
+% Fig. 9 and text: sin/cos error bound only. Other functions tested include
+% sinh/cosh, log and sqrt. No assumption of concurrent function outputs.
+
+\bibitem{verma2023}
+A.~Verma, K.~Kiyawat, B.~P.~Das, and P.~K.~Meher, ``An efficient scaling-free folded hyperbolic CORDIC design using a novel low-complexity power-of-2 Taylor series approximation,'' \emph{IEEE Trans. Very Large Scale Integr. (VLSI) Syst.}, vol.~31, no.~8, pp.~1167--1177, Aug. 2023, doi: 10.1109/TVLSI.2023.3281078.
+% https://doi.org/10.1109/TVLSI.2023.3281078
+% https://www.researchgate.net/publication/371898176_An_Efficient_Scaling-Free_Folded_Hyperbolic_CORDIC_Design_Using_a_Novel_Low-Complexity_Power-of-2_Taylor_Series_Approximation
+% Abstract: ZedBoard, four iterations and four folded pipeline stages.
+% Neither establishes end-to-end latency. Relative FPGA savings do not
+% establish absolute counts. Excludes the separate 65 nm ASIC results.
+
+\bibitem{paramasivam2025}
+C.~Paramasivam, S.~S.~Chauhan, V.~Meena, A.~Sreejagathi, B.~A.~V.~N.~Hasini, K.~L.~K.~Kishore, T.~V.~N.~G.~Vamsikrishna, M.~Durga Ananta Sai, and A.~Didi, ``Enhanced performance of new scaling-free CORDIC for memory-based fast Fourier transform architecture,'' \emph{IEEE Access}, vol.~13, pp.~19828--19844, 2025, doi: 10.1109/ACCESS.2025.3530684.
+% https://doi.org/10.1109/ACCESS.2025.3530684
+% https://www.researchgate.net/publication/388091144_Enhanced_Performance_of_New_Scaling-Free_CORDIC_for_Memory-Based_Fast_Fourier_Transform_Architecture
+% Result Obtained in FPGA Technology, Figs. 6-8: 16-bit NSF-CORDIC
+% rotation cell on ZC706, Vivado 2020.2. Slices and slice-delay product
+% cannot supply LUTs or Fmax. No absolute power verified from Fig. 8.
+% Excludes FFT-level measurements and iteration counts as cycle latency.

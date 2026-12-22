@@ -38,8 +38,12 @@ All 11 configurations completed full `synth_design -> opt_design -> place_design
 | SF-UHCORDIC (16b, 4L) | xc7k325t | 16 | 4 | 3066 | 1320 | 0 / 0 | 8 | 193.01 | +0.062 | 0.772 | 187.0 | 15885 | 242.2 |
 | SF-UHCORDIC (16b, 8L) | xc7k325t | 16 | 8 | 6094 | 2632 | 0 / 0 | 8 | 187.09 | +0.171 | **1.497** | 359.0 | 32572 | 239.9 |
 
-## Phase 5 & 6: Publication Figures, AX7020 Real-Silicon ILA & IEEE ESL Manuscript (COMPLETED)
-- Generated & visually verified 300-DPI IEEE figures: `fig2_accuracy_and_apps.pdf/.png`, `fig3_dual_fpga_scalability.pdf/.png`, `aux_baseline_comparison.pdf/.png`.
-- Built & flashed AX7020 bitstream (`sf_uhcordic_ax7020.bit` + `.ltx`) via Digilent JTAG (`210512180081`), captured 1,024 samples on `hw_ila_1`, and verified **1,016 / 1,016 real silicon samples (504 circular + 512 hyperbolic) with 0 hardware mismatches**.
-- Assembled 4-page IEEE ESL LaTeX manuscript (`paper/manuscript_esl.tex` with TikZ Fig. 1, auto-included `comparison_table.tex`, and verified 2023–2025 IEEE/MDPI SOTA entries in `paper/sota_literature.csv`).
-- Published public GitHub repository: `https://github.com/czaozhiyuan/sf-uhcordic-fpga`.
+## Phase 7 (Post-Astra 6.3 Review Overhaul): 6-Config Unified Matrix & Paper Refactor (COMPLETED)
+- **Exact 12-Comparator Threshold Range Reduction (`k in [-12, +12]`)**: Eliminated 100% of hyperbolic residual counterexamples across all 65,536 Q4.12 codes (`exceed_full: 216 -> 0`, `max |r| = 0.346687`).
+- **Exhaustive 16-bit 3-Way Rounding Ablation (25,735 Circular Codes)**: `Trunc (87.87 dB, 1.134 LSB)` -> `Nearest (90.59 dB, 1.106 LSB)` -> `Bias-Aware (91.41 dB, 0.954 LSB < 1 LSB, +0.82 dB net over nearest)`.
+- **Unified 6-Config Post-Route OOC Matrix (`xc7z020clg400-1`, identical `ooc_unified_wrapper`, Setup+Hold verified, 100 MHz SAIF power)**:
+  - **Config E (`SF-UHCORDIC Thresh 8c`)**: **768 LUTs, 336 FFs, 0 DSP, 0 BRAM, 8 core cyc, 161.11 MHz (49.66 ns), ADP_clk = 4,767, ADP_lat = 38.14 kLUT·ns, P_100 = 24.0 mW**.
+  - Beats strong **Config A (`Pre-scaled 0-DSP Unified CORDIC`)** by **-60.1% LUTs, -69.9% FFs, 2.56× lower latency, -59.1% ADP_clk, -52.9% 100 MHz power**.
+  - Beats same-constraint **Config C (`0-DSP/0-BRAM PWL-64`)** by **-18.6% LUTs, +49.7% fmax, -45.6% ADP_clk, -13.0% ADP_lat, lower 100 MHz power (24 vs 26 mW)**.
+- **Astra 6.3 Verified SOTA Curation**: 5 verified 2016–2025 IEEE/MDPI papers (`aggarwal2016`, `tang2020`, `qin2022`, `verma2023`, `paramasivam2025`) integrated with zero `nan` and full in-text `\cite{}`.
+- **Refactored 4-Page IEEE ESL Manuscript & Fig. 2**: Tightened to Fig. 1 + Fig. 2 + Table I under new focused title (*A DSP- and BRAM-Free Unified CORDIC With Radix-4 Residual Recoding for Embedded FPGAs*).

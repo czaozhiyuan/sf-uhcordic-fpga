@@ -1,0 +1,3 @@
+architecture,circ_sqnr_db,circ_maxae_lsb,circ_mae,hyp_mant_sqnr_db,hyp_mant_maxae_lsb,hyp_exp_sqnr_db
+mat_A_prescaled_cordic,88.292,1.354,2.1814036580493678e-05,88.607,1.544,87.943
+mat_BC_pwl64,89.522,1.034,1.914408563900536e-05,89.715,1.078,89.263

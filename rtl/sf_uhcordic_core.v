@@ -12,7 +12,8 @@
 (* use_dsp = "no" *)
 (* rom_style = "distributed" *)
 module sf_uhcordic_core #(
-    parameter integer DATA_WIDTH = 16  // 16 or 24
+    parameter integer DATA_WIDTH = 16, // 16 or 24
+    parameter integer RR_MODE    = 1   // 0: CSD 2-stg (8 cyc), 1: Thresh 2-stg (8 cyc), 2: Thresh 3-stg (9 cyc)
 )(
     input  wire                         clk,
     input  wire                         rst,
@@ -56,7 +57,8 @@ module sf_uhcordic_core #(
         .DATA_WIDTH (DATA_WIDTH),
         .F_IN       (F_IN),
         .F_INT      (F_INT),
-        .W_INT      (W_INT)
+        .W_INT      (W_INT),
+        .RR_MODE    (RR_MODE)
     ) u_range_red (
         .clk       (clk),
         .rst       (rst),
