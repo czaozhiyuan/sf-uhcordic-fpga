@@ -38,7 +38,8 @@ All 11 configurations completed full `synth_design -> opt_design -> place_design
 | SF-UHCORDIC (16b, 4L) | xc7k325t | 16 | 4 | 3066 | 1320 | 0 / 0 | 8 | 193.01 | +0.062 | 0.772 | 187.0 | 15885 | 242.2 |
 | SF-UHCORDIC (16b, 8L) | xc7k325t | 16 | 8 | 6094 | 2632 | 0 / 0 | 8 | 187.09 | +0.171 | **1.497** | 359.0 | 32572 | 239.9 |
 
-## Phase 5 & 6: Publication Figures, AX7020 Board Top & IEEE ESL Manuscript (COMPLETED)
+## Phase 5 & 6: Publication Figures, AX7020 Real-Silicon ILA & IEEE ESL Manuscript (COMPLETED)
 - Generated & visually verified 300-DPI IEEE figures: `fig2_accuracy_and_apps.pdf/.png`, `fig3_dual_fpga_scalability.pdf/.png`, `aux_baseline_comparison.pdf/.png`.
-- Built AX7020 on-board full-I/O wrapper (`rtl/fpga_board_top.v`, `constraints/ax7020_top.xdc`) with ILA probes.
-- Assembled 4-page IEEE ESL LaTeX manuscript (`paper/manuscript_esl.tex` with TikZ Fig. 1, auto-included `comparison_table.tex`, and `[TODO_SOTA]` slots in `paper/sota_literature.csv`).
+- Built & flashed AX7020 bitstream (`sf_uhcordic_ax7020.bit` + `.ltx`) via Digilent JTAG (`210512180081`), captured 1,024 samples on `hw_ila_1`, and verified **1,016 / 1,016 real silicon samples (504 circular + 512 hyperbolic) with 0 hardware mismatches**.
+- Assembled 4-page IEEE ESL LaTeX manuscript (`paper/manuscript_esl.tex` with TikZ Fig. 1, auto-included `comparison_table.tex`, and verified 2023–2025 IEEE/MDPI SOTA entries in `paper/sota_literature.csv`).
+- Published public GitHub repository: `https://github.com/czaozhiyuan/sf-uhcordic-fpga`.

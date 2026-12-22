@@ -1,0 +1,6 @@
+# Verified 2023-2025 SOTA References (Strict Anti-Fabrication Policy: Unverified numeric cells marked N/A)
+
+\bibitem{verma2023} A.~Verma, K.~Kiyawat, B.~P.~Das, and P.~K.~Meher, ``An efficient scaling-free folded hyperbolic CORDIC design using a novel low-complexity power-of-2 Taylor series approximation,'' \emph{IEEE Trans. Very Large Scale Integr. (VLSI) Syst.}, vol.~31, no.~8, pp.~1167--1177, Aug. 2023.
+\bibitem{paramasivam2025} C.~Paramasivam, S.~S.~Chauhan, V.~Meena, \emph{et al.}, ``Enhanced performance of new scaling-free CORDIC for memory-based fast Fourier transform architecture,'' \emph{IEEE Access}, vol.~13, pp.~19828--19844, 2025.
+\bibitem{mehra2023} A.~Mehra \emph{et al.}, ``An empirical evaluation of enhanced performance Softmax function in deep learning,'' \emph{IEEE Access}, 2023.
+\bibitem{electronics2024} ``A low-latency CORDIC algorithm based on pre-rotation and its application on computation of arctangent function,'' \emph{Electronics}, vol.~13, Jun. 2024.

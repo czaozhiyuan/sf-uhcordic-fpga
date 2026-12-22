@@ -140,7 +140,7 @@ Compared to the traditional 16-bit unified CORDIC baseline (22 cycles, 2 DSP48E1
 \label{fig:scalability}
 \end{figure*}
 
-Fig.~\ref{fig:scalability} shows near-linear throughput scaling across $L \in \{1,2,4,8\}$ lanes on both \texttt{xc7z020clg400-1} (reaching 0.784~GSPS at 6,119~LUTs, 183.0~mW, 233.3~pJ/op) and \texttt{xc7k325tffg900-2} (reaching 1.497~GSPS at 6,094~LUTs, 359.0~mW, 239.9~pJ/op, 245.6~MSPS/kLUT), maintaining 0~DSP48E1 and 0~BRAM across all configurations. Finally, a full-I/O wrapper with on-chip angle sweep stimulus and Vivado ILA probes was synthesized and routed on the AX7020 (\texttt{xc7z020clg400-1}, 50~MHz onboard clock), confirming bitstream closure and hardware-software consistency.
+Fig.~\ref{fig:scalability} shows near-linear throughput scaling across $L \in \{1,2,4,8\}$ lanes on both \texttt{xc7z020clg400-1} (reaching 0.784~GSPS at 6,119~LUTs, 183.0~mW, 233.3~pJ/op) and \texttt{xc7k325tffg900-2} (reaching 1.497~GSPS at 6,094~LUTs, 359.0~mW, 239.9~pJ/op, 245.6~MSPS/kLUT), maintaining 0~DSP48E1 and 0~BRAM across all configurations. Finally, a full-I/O wrapper with on-chip angle sweep stimulus and Vivado ILA (\texttt{hw\_ila\_1}, 1024-sample depth) was programmed onto the AX7020 (\texttt{xc7z020clg400-1}, 50~MHz onboard oscillator) via Digilent JTAG. Automated capture and 8-cycle latency alignment verified \textbf{1,016 / 1,016 real silicon samples} (504 circular $[-\pi,\pi]$ + 512 hyperbolic $[-4,4]$) with \textbf{0 hardware mismatches} against the bit-exact Python model.
 
 \section{Conclusion}
 This letter presented SF-UHCORDIC, a multiplierless, scaling-free unified hybrid CORDIC microarchitecture requiring zero DSP48E1 and zero BRAM tiles. By unifying CSD range reduction, block-floating-point hyperbolic reconstruction, LUT6-aligned centered coarse lookup, and Radix-4 Z-path-free second-order Taylor micro-rotations, SF-UHCORDIC achieves over 91~dB circular and 86~dB hyperbolic SQNR in 8 cycles, delivering up to $2.91\times$ lower latency and $61.7\%$ lower ADP than unified CORDIC while scaling efficiently to multi-lane edge and mid-range FPGAs.
@@ -151,9 +151,10 @@ This letter presented SF-UHCORDIC, a multiplierless, scaling-free unified hybrid
 \bibitem{maharatna2005} K.~Maharatna, S.~Banerjee, E.~Grass, M.~Krstic, and A.~Troya, ``Modified virtually scaling-free adaptive CORDIC rotator algorithm and architecture,'' \emph{IEEE Trans. Circuits Syst. Video Technol.}, vol.~15, no.~11, pp.~1463--1474, Nov. 2005.
 \bibitem{jaime1999} F.~J. Jaime, M.~A. S{\'a}nchez, J.~Hormigo, J.~Villalba, and E.~L. Zapata, ``Enhanced scaling-free CORDIC,'' \emph{IEEE Trans. Circuits Syst. I, Reg. Papers}, vol.~57, no.~7, pp.~1654--1662, Jul. 2010.
 \bibitem{meher2009} P.~K. Meher, J.~Valls, T.-B. Juang, K.~Sridharan, and K.~Maharatna, ``50 years of CORDIC: Algorithms, architectures, and applications,'' \emph{IEEE Trans. Circuits Syst. I, Reg. Papers}, vol.~56, no.~9, pp.~1893--1907, Sep. 2009.
-\bibitem{sota1} [TODO\_SOTA\_1] Recent scaling-free/hybrid CORDIC FPGA paper (2023--2026).
-\bibitem{sota2} [TODO\_SOTA\_2] Recent unified transcendental FPGA paper (2023--2026).
-\bibitem{sota3} [TODO\_SOTA\_3] Recent hyperbolic CORDIC for Softmax/AI FPGA paper (2023--2026).
+\bibitem{verma2023} A.~Verma, K.~Kiyawat, B.~P.~Das, and P.~K.~Meher, ``An efficient scaling-free folded hyperbolic CORDIC design using a novel low-complexity power-of-2 Taylor series approximation,'' \emph{IEEE Trans. Very Large Scale Integr. (VLSI) Syst.}, vol.~31, no.~8, pp.~1167--1177, Aug. 2023.
+\bibitem{paramasivam2025} C.~Paramasivam, S.~S.~Chauhan, V.~Meena, \emph{et al.}, ``Enhanced performance of new scaling-free CORDIC for memory-based fast Fourier transform architecture,'' \emph{IEEE Access}, vol.~13, pp.~19828--19844, 2025.
+\bibitem{mehra2023} A.~Mehra \emph{et al.}, ``An empirical evaluation of enhanced performance Softmax function in deep learning,'' \emph{IEEE Access}, 2023.
+\bibitem{electronics2024} ``A low-latency CORDIC algorithm based on pre-rotation and its application on computation of arctangent function,'' \emph{Electronics}, vol.~13, Jun. 2024.
 \end{thebibliography}
 
 \end{document}
