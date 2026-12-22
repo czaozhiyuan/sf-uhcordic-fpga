@@ -1,0 +1,58 @@
+# Global configuration for SF-UHCORDIC project
+project:
+  name: sf_uhcordic_project
+  root: e:/Dev_kits/zynq_7020/sf_uhcordic_project
+
+tools:
+  python: F:/python/python3.11.9/python.exe
+  vivado_bin: F:/Xilinx/Vivado/2020.2/bin
+  vivado_bat: F:/Xilinx/Vivado/2020.2/bin/vivado.bat
+  xsim_bat: F:/Xilinx/Vivado/2020.2/bin/xsim.bat
+  xvlog_bat: F:/Xilinx/Vivado/2020.2/bin/xvlog.bat
+  xelab_bat: F:/Xilinx/Vivado/2020.2/bin/xelab.bat
+
+devices:
+  edge:
+    name: xc7z020
+    part: xc7z020clg400-1
+    board: AX7020
+    docs_dir: e:/Dev_kits/zynq_7020/AX7020_docs
+  high_perf:
+    name: xc7k325t
+    part: xc7k325tffg900-2
+    board: Kintex-7-325T
+
+architecture:
+  # Locked after Phase 1 Pareto sweep
+  default_16bit:
+    data_width: 16
+    in_frac_bits: 12       # Q4.12 covers [-pi, pi] and [-4, 4] identically
+    out_frac_bits: 14      # Q2.14 for cos/sin and hyperbolic mantissa
+    exp_bits: 4            # Signed 4-bit shift exponent k in [-6, 6]
+    scheme: radix4_sd
+    M: 5
+    K: 4
+    guard_bits: 3
+    bias_comp: true
+  high_prec_24bit:
+    data_width: 24
+    in_frac_bits: 20       # Q4.20
+    out_frac_bits: 22      # Q2.22
+    exp_bits: 4
+    scheme: radix4_sd
+    M: 6
+    K: 8
+    guard_bits: 4
+    bias_comp: true
+
+verification:
+  num_random_vectors: 10000
+  seed: 20260401
+  circular_range: [-3.141592653589793, 3.141592653589793]
+  hyperbolic_range: [-4.0, 4.0]
+
+vivado_sweep:
+  ooc_mode: true
+  max_bisect_iters: 6
+  period_tol_ns: 0.1
+  lanes: [1, 2, 4, 8]
