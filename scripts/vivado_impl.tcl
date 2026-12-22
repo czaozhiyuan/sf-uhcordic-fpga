@@ -33,6 +33,7 @@ read_verilog "${rtl_dir}/baseline_pwl_lut.v"
 # OOC synthesis with exact generics
 if { $top_module eq "sf_uhcordic_array" } {
     synth_design -top $top_module -part $part_name -mode out_of_context \
+        -max_bram 0 -max_dsp 0 \
         -generic DATA_WIDTH=$data_width -generic LANES=$lanes
 } else {
     synth_design -top $top_module -part $part_name -mode out_of_context \

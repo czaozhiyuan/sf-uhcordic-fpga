@@ -197,8 +197,13 @@ module sf_uhcordic_core #(
             wire signed [W_INT-1:0] y2_s   = is_zero ? {W_INT{1'b0}} : (is_two ? y2_d2 : y2_d1);
 
             // Unified circular (mc=0, mu=+1) / hyperbolic (mc=1, mu=-1) update
-            wire signed [W_INT-1:0] x_nxt  = mc ? (xc + x2_s + y1_s) : (xc - x2_s - y1_s);
-            wire signed [W_INT-1:0] y_nxt  = mc ? (yc + y2_s + x1_s) : (yc - y2_s + x1_s);
+            // In the final micro-rotation stage (where 2nd-order term is pruned),
+            // fold reduced-domain bias-aware rounding offset directly into the adder
+            // to balance the output stage critical path with zero extra latency.
+            wire signed [W_INT-1:0] bx_last = (gs == K_STAGES - 1) ? (mc ? BIAS_HYP_X : BIAS_CIRC_X) : {W_INT{1'b0}};
+            wire signed [W_INT-1:0] by_last = (gs == K_STAGES - 1) ? (mc ? BIAS_HYP_Y : BIAS_CIRC_Y) : {W_INT{1'b0}};
+            wire signed [W_INT-1:0] x_nxt   = mc ? (xc + x2_s + y1_s + bx_last) : (xc - x2_s - y1_s + bx_last);
+            wire signed [W_INT-1:0] y_nxt   = mc ? (yc + y2_s + x1_s + by_last) : (yc - y2_s + x1_s + by_last);
 
             always @(posedge clk) begin
                 if (rst) begin
@@ -225,7 +230,7 @@ module sf_uhcordic_core #(
     endgenerate
 
     // -------------------------------------------------------------------------
-    // Stage K+2 (1 cycle): Bias-Aware Rounding, Symmetry & Quadrant Reconstruction
+    // Stage K+2 (1 cycle): Collapsed Swap + Single-Carry Negation & Saturation
     // -------------------------------------------------------------------------
     wire signed [W_INT-1:0] xf_in = x_pipe[K_STAGES];
     wire signed [W_INT-1:0] yf_in = y_pipe[K_STAGES];
@@ -233,43 +238,32 @@ module sf_uhcordic_core #(
     wire                    nf_in = neg_r_pipe[K_STAGES];
     wire        [1:0]       qf_in = quad_pipe[K_STAGES];
 
-    wire signed [W_INT-1:0] bx = mf_in ? BIAS_HYP_X : BIAS_CIRC_X;
-    wire signed [W_INT-1:0] by = mf_in ? BIAS_HYP_Y : BIAS_CIRC_Y;
+    // Bias was already added in stage K_STAGES-1; shift is pure wire
+    wire signed [W_INT-G_BITS-1:0] x_rnd = xf_in[W_INT-1:G_BITS];
+    wire signed [W_INT-G_BITS-1:0] y_rnd = yf_in[W_INT-1:G_BITS];
 
-    wire signed [W_INT-1:0] x_rnd = (xf_in + bx) >>> G_BITS;
-    wire signed [W_INT-1:0] y_rnd = (yf_in + by) >>> G_BITS;
+    // Collapse symmetry (nf_in) and circular quadrant (qf_in) into 1 swap + 1 negate
+    wire swap_xy = (!mf_in) && qf_in[0];
+    wire neg_x   = (!mf_in) && ((qf_in == 2'd1 && !nf_in) || (qf_in == 2'd2) || (qf_in == 2'd3 && nf_in));
+    wire neg_y   = mf_in ? nf_in :
+                   ((qf_in == 2'd0 && nf_in) || (qf_in == 2'd2 && !nf_in) || (qf_in == 2'd3));
 
-    // Odd symmetry for y when original reduced residual r < 0
-    wire signed [W_INT-1:0] y_sym = nf_in ? (-y_rnd) : y_rnd;
+    wire signed [W_INT-G_BITS-1:0] x_pre  = swap_xy ? y_rnd : x_rnd;
+    wire signed [W_INT-G_BITS-1:0] y_pre  = swap_xy ? x_rnd : y_rnd;
+    wire signed [W_INT-G_BITS-1:0] x_quad = neg_x ? (-x_pre) : x_pre;
+    wire signed [W_INT-G_BITS-1:0] y_quad = neg_y ? (-y_pre) : y_pre;
 
-    reg signed [W_INT-1:0] x_quad;
-    reg signed [W_INT-1:0] y_quad;
-    always @(*) begin
-        if (mf_in) begin
-            x_quad = x_rnd;
-            y_quad = y_sym;
-        end else begin
-            case (qf_in)
-                2'd0: begin x_quad =  x_rnd; y_quad =  y_sym; end
-                2'd1: begin x_quad = -y_sym; y_quad =  x_rnd; end
-                2'd2: begin x_quad = -x_rnd; y_quad = -y_sym; end
-                2'd3: begin x_quad =  y_sym; y_quad = -x_rnd; end
-                default: begin x_quad = x_rnd; y_quad = y_sym; end
-            endcase
-        end
-    end
-
-    // Saturate to signed DATA_WIDTH bits
-    localparam signed [W_INT-1:0] SAT_MAX =  (1 <<< (DATA_WIDTH - 1)) - 1;
-    localparam signed [W_INT-1:0] SAT_MIN = -(1 <<< (DATA_WIDTH - 1));
-
+    // Fast MSB overflow saturation check to signed DATA_WIDTH bits
+    localparam integer W_Q = W_INT - G_BITS; // DATA_WIDTH + 1
     wire signed [DATA_WIDTH-1:0] x_sat =
-        (x_quad > SAT_MAX) ? SAT_MAX[DATA_WIDTH-1:0] :
-        (x_quad < SAT_MIN) ? SAT_MIN[DATA_WIDTH-1:0] : x_quad[DATA_WIDTH-1:0];
+        (x_quad[W_Q-1:DATA_WIDTH-1] == 2'b01) ? {1'b0, {(DATA_WIDTH-1){1'b1}}} :
+        (x_quad[W_Q-1:DATA_WIDTH-1] == 2'b10) ? {1'b1, {(DATA_WIDTH-1){1'b0}}} :
+        x_quad[DATA_WIDTH-1:0];
 
     wire signed [DATA_WIDTH-1:0] y_sat =
-        (y_quad > SAT_MAX) ? SAT_MAX[DATA_WIDTH-1:0] :
-        (y_quad < SAT_MIN) ? SAT_MIN[DATA_WIDTH-1:0] : y_quad[DATA_WIDTH-1:0];
+        (y_quad[W_Q-1:DATA_WIDTH-1] == 2'b01) ? {1'b0, {(DATA_WIDTH-1){1'b1}}} :
+        (y_quad[W_Q-1:DATA_WIDTH-1] == 2'b10) ? {1'b1, {(DATA_WIDTH-1){1'b0}}} :
+        y_quad[DATA_WIDTH-1:0];
 
     always @(posedge clk) begin
         if (rst) begin

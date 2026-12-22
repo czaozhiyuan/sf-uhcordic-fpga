@@ -28,7 +28,9 @@ paper/*.out
 paper/*.synctex.gz
 paper/*.toc
 
-# Large simulation dumps
+# Large simulation dumps & bitstreams
 results/sim_logs/*.saif
 results/sim_logs/*.vcd
 results/sim_logs/*.hex
+*.bit
+*.ltx

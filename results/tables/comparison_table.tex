@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Post-Route FPGA Implementation Comparison on Xilinx 7-Series (OOC Mode, $\mathrm{WNS}\ge 0$, SAIF-Annotated Dynamic Power)}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccccccc}
+\toprule
+Architecture & Mode & Device & $W$ & LUTs & FFs & DSP / BRAM & Lat. (cyc) & $f_{\max}$ (MHz) & ADP (LUT$\cdot$ns) & $P_{\text{dyn}}$ (mW) & SQNR (C/H, dB) \\
+\midrule
+\textbf{SF-UHCORDIC (16b, 1L)} & Unified & xc7z020 & 16 & 776 & 336 & 0 / 0 & 8 & 112.1 & 6921 & 28.0 & 91.4 / 86.3 dB \\
+\textbf{SF-UHCORDIC (24b, 1L)} & Unified & xc7z020 & 24 & 1696 & 730 & 0 / 0 & 12 & 104.3 & 16260 & 67.0 & 137.8 / 139.2 dB \\
+Baseline 1: Std CORDIC & Unified & xc7z020 & 16 & 1910 & 1049 & 2 / 0 & 22 & 105.8 & 18051 & 60.0 & 89.5 / 88.6 dB \\
+Baseline 2: PWL-64 LUT & Unified & xc7z020 & 16 & 460 & 146 & 2 / 1 & 5 & 109.6 & 4196 & 18.0 & 89.5 / 89.3 dB \\
+\midrule
+[TODO\_SOTA\_1] Author et al. (TCAS-II, 2024) & Unified & xc7z020 & 16 & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] / [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] \\
+[TODO\_SOTA\_2] Author et al. (TVLSI, 2024) & Unified & Artix-7 & 16 & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] / [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] \\
+[TODO\_SOTA\_3] Author et al. (IEEE ESL, 2025) & Hyp & xc7z020 & 16 & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] / [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] \\
+[TODO\_SOTA\_4] Author et al. (Circuits Syst. Signal Process., 2024) & Circ & Kintex-7 & 16 & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] / [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] \\
+[TODO\_SOTA\_5] Author et al. (Electronics, 2025) & Unified & xc7z020 & 24 & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] / [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] & [TODO_SOTA] \\
+\bottomrule
+\end{tabular}
+\end{table*}

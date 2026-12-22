@@ -68,6 +68,14 @@ def parse_power(path: str) -> dict:
     }
 
 
+def df_to_md(df: pd.DataFrame) -> str:
+    cols = list(df.columns)
+    lines = ["| " + " | ".join(cols) + " |", "| " + " | ".join(["---"] * len(cols)) + " |"]
+    for _, row in df.iterrows():
+        lines.append("| " + " | ".join(str(row[c]) for c in cols) + " |")
+    return "\n".join(lines)
+
+
 def main():
     os.makedirs(TBL_DIR, exist_ok=True)
     configs = [
@@ -156,7 +164,7 @@ def main():
     comp_cols = ["Architecture", "W", "LUTs", "FFs", "DSP48", "BRAM", "Latency_Cyc", "Fmax_MHz", "ADP_LUT_ns", "Dyn_Power_mW", "Energy_pJ_op", "SQNR_Circ_Hyp"]
     with open(f"{TBL_DIR}/comparison_table.md", "w", encoding="utf-8") as f:
         f.write("# Horizontal Comparison on xc7z020clg400-1 (Post-Route OOC, WNS >= 0)\n\n")
-        f.write(comp[comp_cols].to_markdown(index=False) + "\n")
+        f.write(df_to_md(comp[comp_cols]) + "\n")
 
     # LaTeX Table I (with optional SOTA rows from paper/sota_literature.csv)
     tex_lines = [
@@ -209,7 +217,7 @@ def main():
     scal_cols = ["Device", "Lanes", "LUTs", "FFs", "DSP48", "Fmax_MHz", "Throughput_GSPS", "Dyn_Power_mW", "Energy_pJ_op", "Thru_Density_MSPS_kLUT"]
     with open(f"{TBL_DIR}/scalability_table.md", "w", encoding="utf-8") as f:
         f.write("# Dual-FPGA Multi-Lane Scalability (16-bit SF-UHCORDIC, Post-Route OOC)\n\n")
-        f.write(scal[scal_cols].to_markdown(index=False) + "\n")
+        f.write(df_to_md(scal[scal_cols]) + "\n")
 
     print(f"\nGenerated tables in {TBL_DIR}")
 

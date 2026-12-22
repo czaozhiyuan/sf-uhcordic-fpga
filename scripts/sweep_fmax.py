@@ -51,16 +51,16 @@ def run_vivado_once(
         print(proc.stderr[-400:])
         return None
     wns = float(m.group(1))
-    print(f"  -> {os.path.basename(out_prefix)} @ T={period_ns:.3f}ns ({1000.0/period_ns:.2f} MHz): WNS={wns:+.3f}ns ({dt:.1f}s)")
+    print(f"  -> {os.path.basename(out_prefix)} @ T={period_ns:.3f}ns ({1000.0/period_ns:.2f} MHz): WNS={wns:+.3f}ns ({dt:.1f}s)", flush=True)
     return wns
 
 
 def bisect_fmax(
     tag: str, top: str, part: str, w: int, lanes: int,
     init_period: float, saif_path: str = "NONE", saif_strip: str = "NONE",
-    tol_ns: float = 0.10, max_iters: int = 5
+    tol_ns: float = 0.15, max_iters: int = 4
 ) -> Tuple[float, float]:
-    print(f"\n=== Sweeping {tag} ({top}, {part}, W={w}, LANES={lanes}) ===")
+    print(f"\n=== Sweeping {tag} ({top}, {part}, W={w}, LANES={lanes}) ===", flush=True)
     final_prefix = f"{RPT_DIR}/{tag}"
     tmp_prefix = f"{RPT_DIR}/_tmp_{tag}"
 
@@ -125,7 +125,7 @@ def bisect_fmax(
         if os.path.exists(p):
             os.remove(p)
 
-    print(f"  [LOCKED] {tag}: T_min={best_T:.3f}ns -> fmax={1000.0/best_T:.2f} MHz (WNS={best_wns:+.3f}ns)")
+    print(f"  [LOCKED] {tag}: T_min={best_T:.3f}ns -> fmax={1000.0/best_T:.2f} MHz (WNS={best_wns:+.3f}ns)", flush=True)
     return best_T, best_wns
 
 
@@ -143,13 +143,13 @@ def main():
     ]
 
     jobs_group2 = [
-        ("xc7z020_sf16_L2",   "sf_uhcordic_array",   "xc7z020clg400-1", 16, 2, 6.0, "NONE", "NONE"),
-        ("xc7z020_sf16_L4",   "sf_uhcordic_array",   "xc7z020clg400-1", 16, 4, 6.5, "NONE", "NONE"),
-        ("xc7z020_sf16_L8",   "sf_uhcordic_array",   "xc7z020clg400-1", 16, 8, 7.0, "NONE", "NONE"),
-        ("xc7k325t_sf16_L1",  "sf_uhcordic_array",   "xc7k325tffg900-2", 16, 1, 4.5, SAIF_PATH, "/tb_sf_uhcordic/u_dut16"),
-        ("xc7k325t_sf16_L2",  "sf_uhcordic_array",   "xc7k325tffg900-2", 16, 2, 4.5, "NONE", "NONE"),
-        ("xc7k325t_sf16_L4",  "sf_uhcordic_array",   "xc7k325tffg900-2", 16, 4, 5.0, "NONE", "NONE"),
-        ("xc7k325t_sf16_L8",  "sf_uhcordic_array",   "xc7k325tffg900-2", 16, 8, 5.5, "NONE", "NONE"),
+        ("xc7z020_sf16_L2",   "sf_uhcordic_array",   "xc7z020clg400-1", 16, 2, 9.6, "NONE", "NONE"),
+        ("xc7z020_sf16_L4",   "sf_uhcordic_array",   "xc7z020clg400-1", 16, 4, 9.8, "NONE", "NONE"),
+        ("xc7z020_sf16_L8",   "sf_uhcordic_array",   "xc7z020clg400-1", 16, 8, 10.2, "NONE", "NONE"),
+        ("xc7k325t_sf16_L1",  "sf_uhcordic_array",   "xc7k325tffg900-2", 16, 1, 7.2, SAIF_PATH, "/tb_sf_uhcordic/u_dut16"),
+        ("xc7k325t_sf16_L2",  "sf_uhcordic_array",   "xc7k325tffg900-2", 16, 2, 7.4, "NONE", "NONE"),
+        ("xc7k325t_sf16_L4",  "sf_uhcordic_array",   "xc7k325tffg900-2", 16, 4, 7.6, "NONE", "NONE"),
+        ("xc7k325t_sf16_L8",  "sf_uhcordic_array",   "xc7k325tffg900-2", 16, 8, 8.0, "NONE", "NONE"),
     ]
 
     jobs = []
