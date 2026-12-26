@@ -1,9 +1,9 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Tue Dec 22 16:30:16 2026
+| Date         : Sat Dec 26 14:17:06 2026
 | Host         : CQLZD-2024GTDZZ running 64-bit major release  (build 9200)
-| Command      : report_utilization -file e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/vivado_rpt/matrix_v2/_tmp_mat_F_sf_pipe_9c_util.rpt
+| Command      : report_utilization -file e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/vivado_rpt/matrix_v2/mat_F_sf_pipe_9c_fmax_util.rpt
 | Design       : ooc_unified_wrapper
 | Device       : 7z020clg400-1
 | Design State : Routed
@@ -69,13 +69,13 @@ Table of Contents
 +--------------------------------------------+------+-------+-----------+-------+
 |                  Site Type                 | Used | Fixed | Available | Util% |
 +--------------------------------------------+------+-------+-----------+-------+
-| Slice                                      |  224 |     0 |     13300 |  1.68 |
-|   SLICEL                                   |  162 |     0 |           |       |
-|   SLICEM                                   |   62 |     0 |           |       |
+| Slice                                      |  226 |     0 |     13300 |  1.70 |
+|   SLICEL                                   |  144 |     0 |           |       |
+|   SLICEM                                   |   82 |     0 |           |       |
 | LUT as Logic                               |  725 |     0 |     53200 |  1.36 |
 |   using O5 output only                     |    1 |       |           |       |
-|   using O6 output only                     |  575 |       |           |       |
-|   using O5 and O6                          |  149 |       |           |       |
+|   using O6 output only                     |  579 |       |           |       |
+|   using O5 and O6                          |  145 |       |           |       |
 | LUT as Memory                              |   11 |     0 |     17400 |  0.06 |
 |   LUT as Distributed RAM                   |    0 |     0 |           |       |
 |   LUT as Shift Register                    |   11 |     0 |           |       |
@@ -83,10 +83,10 @@ Table of Contents
 |     using O6 output only                   |    8 |       |           |       |
 |     using O5 and O6                        |    1 |       |           |       |
 | Slice Registers                            |  363 |     0 |    106400 |  0.34 |
-|   Register driven from within the Slice    |  303 |       |           |       |
-|   Register driven from outside the Slice   |   60 |       |           |       |
-|     LUT in front of the register is unused |   21 |       |           |       |
-|     LUT in front of the register is used   |   39 |       |           |       |
+|   Register driven from within the Slice    |  302 |       |           |       |
+|   Register driven from outside the Slice   |   61 |       |           |       |
+|     LUT in front of the register is unused |   16 |       |           |       |
+|     LUT in front of the register is used   |   45 |       |           |       |
 | Unique Control Sets                        |    2 |       |     13300 |  0.02 |
 +--------------------------------------------+------+-------+-----------+-------+
 * * Note: Available Control Sets calculated as Slice * 1, Review the Control Sets Report for more information regarding control sets.
@@ -178,12 +178,12 @@ Table of Contents
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
 | FDRE     |  363 |        Flop & Latch |
-| LUT6     |  321 |                 LUT |
-| LUT4     |  226 |                 LUT |
+| LUT6     |  320 |                 LUT |
+| LUT4     |  225 |                 LUT |
 | LUT3     |  130 |                 LUT |
 | LUT2     |  106 |                 LUT |
 | CARRY4   |   85 |          CarryLogic |
-| LUT5     |   65 |                 LUT |
+| LUT5     |   63 |                 LUT |
 | LUT1     |   26 |                 LUT |
 | SRL16E   |   12 |  Distributed Memory |
 +----------+------+---------------------+

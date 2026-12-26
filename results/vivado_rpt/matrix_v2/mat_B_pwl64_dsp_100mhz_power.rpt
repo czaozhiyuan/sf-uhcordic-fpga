@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date             : Tue Dec 22 16:07:57 2026
+| Date             : Sat Dec 26 14:13:28 2026
 | Host             : CQLZD-2024GTDZZ running 64-bit major release  (build 9200)
 | Command          : report_power -file e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/vivado_rpt/matrix_v2/mat_B_pwl64_dsp_100mhz_power.rpt
 | Design           : ooc_unified_wrapper
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+---------------------------------------------------------------------------------+
-| Total On-Chip Power (W)  | 0.118                                                                           |
+| Total On-Chip Power (W)  | 0.119                                                                           |
 | Design Power Budget (W)  | Unspecified*                                                                    |
 | Power Budget Margin (W)  | NA                                                                              |
-| Dynamic (W)              | 0.015                                                                           |
+| Dynamic (W)              | 0.016                                                                           |
 | Device Static (W)        | 0.103                                                                           |
 | Effective TJA (C/W)      | 11.5                                                                            |
 | Max Ambient (C)          | 83.6                                                                            |
@@ -41,7 +41,7 @@ Table of Contents
 | Confidence Level         | Medium                                                                          |
 | Setting File             | ---                                                                             |
 | Simulation Activity File | e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/sim_logs/matrix_activity.saif |
-| Design Nets Matched      | 0%   (1/993)                                                                    |
+| Design Nets Matched      | 0%   (1/1007)                                                                   |
 +--------------------------+---------------------------------------------------------------------------------+
 * Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
 
@@ -53,18 +53,18 @@ Table of Contents
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
 | Clocks                  |     0.002 |        3 |       --- |             --- |
-| Slice Logic             |     0.004 |      784 |       --- |             --- |
-|   LUT as Logic          |     0.004 |      456 |     53200 |            0.86 |
+| Slice Logic             |     0.004 |      798 |       --- |             --- |
+|   LUT as Logic          |     0.004 |      448 |     53200 |            0.84 |
 |   CARRY4                |    <0.001 |       54 |     13300 |            0.41 |
-|   Register              |    <0.001 |      146 |    106400 |            0.14 |
-|   F7/F8 Muxes           |    <0.001 |       39 |     53200 |            0.07 |
-|   LUT as Shift Register |    <0.001 |        5 |     17400 |            0.03 |
+|   Register              |    <0.001 |      160 |    106400 |            0.15 |
+|   F7/F8 Muxes           |    <0.001 |       37 |     53200 |            0.07 |
+|   LUT as Shift Register |    <0.001 |        7 |     17400 |            0.04 |
 |   Others                |     0.000 |        8 |       --- |             --- |
-| Signals                 |     0.004 |      563 |       --- |             --- |
+| Signals                 |     0.004 |      579 |       --- |             --- |
 | Block RAM               |     0.003 |        1 |       140 |            0.71 |
 | DSPs                    |     0.002 |        2 |       220 |            0.91 |
 | Static Power            |     0.103 |          |           |                 |
-| Total                   |     0.118 |          |           |                 |
+| Total                   |     0.119 |          |           |                 |
 +-------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -150,7 +150,7 @@ Table of Contents
 +----------------------+-----------+
 | Name                 | Power (W) |
 +----------------------+-----------+
-| ooc_unified_wrapper  |     0.015 |
+| ooc_unified_wrapper  |     0.016 |
 |   gen_arch_bc.u_core |     0.015 |
 |     u_range_red      |     0.003 |
 +----------------------+-----------+

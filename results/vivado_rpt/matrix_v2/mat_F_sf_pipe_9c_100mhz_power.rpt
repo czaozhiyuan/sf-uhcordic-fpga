@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date             : Tue Dec 22 16:27:28 2026
+| Date             : Sat Dec 26 14:16:21 2026
 | Host             : CQLZD-2024GTDZZ running 64-bit major release  (build 9200)
 | Command          : report_power -file e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/vivado_rpt/matrix_v2/mat_F_sf_pipe_9c_100mhz_power.rpt
 | Design           : ooc_unified_wrapper
@@ -41,7 +41,7 @@ Table of Contents
 | Confidence Level         | Medium                                                                          |
 | Setting File             | ---                                                                             |
 | Simulation Activity File | e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/sim_logs/matrix_activity.saif |
-| Design Nets Matched      | 0%   (1/1617)                                                                   |
+| Design Nets Matched      | 0%   (1/1613)                                                                   |
 +--------------------------+---------------------------------------------------------------------------------+
 * Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
 
@@ -53,13 +53,13 @@ Table of Contents
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
 | Clocks                  |     0.005 |        3 |       --- |             --- |
-| Slice Logic             |     0.011 |     1340 |       --- |             --- |
+| Slice Logic             |     0.011 |     1336 |       --- |             --- |
 |   LUT as Logic          |     0.010 |      723 |     53200 |            1.36 |
 |   CARRY4                |    <0.001 |       85 |     13300 |            0.64 |
 |   Register              |    <0.001 |      363 |    106400 |            0.34 |
 |   LUT as Shift Register |    <0.001 |       11 |     17400 |            0.06 |
 |   Others                |     0.000 |        6 |       --- |             --- |
-| Signals                 |     0.009 |      901 |       --- |             --- |
+| Signals                 |     0.009 |      897 |       --- |             --- |
 | Static Power            |     0.103 |          |           |                 |
 | Total                   |     0.127 |          |           |                 |
 +-------------------------+-----------+----------+-----------+-----------------+

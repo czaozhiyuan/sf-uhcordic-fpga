@@ -1,9 +1,9 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Tue Dec 22 16:30:16 2026
+| Date         : Sat Dec 26 14:17:06 2026
 | Host         : CQLZD-2024GTDZZ running 64-bit major release  (build 9200)
-| Command      : report_timing_summary -delay_type min_max -report_unconstrained -max_paths 5 -file e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/vivado_rpt/matrix_v2/_tmp_mat_F_sf_pipe_9c_timing.rpt
+| Command      : report_timing_summary -delay_type min_max -report_unconstrained -max_paths 5 -file e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/vivado_rpt/matrix_v2/mat_F_sf_pipe_9c_fmax_timing.rpt
 | Design       : ooc_unified_wrapper
 | Device       : 7z020-clg400
 | Speed File   : -1  PRODUCTION 1.12 2019-11-22
@@ -128,7 +128,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-      0.260        0.000                      0                  356        0.171        0.000                      0                  356        2.125        0.000                       0                   375  
+      0.217        0.000                      0                  356        0.116        0.000                      0                  356        2.125        0.000                       0                   375  
 
 
 All user specified timing constraints are met.
@@ -151,7 +151,7 @@ clk    {0.000 3.106}        6.211           161.005
 
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-clk                 0.260        0.000                      0                  356        0.171        0.000                      0                  356        2.125        0.000                       0                   375  
+clk                 0.217        0.000                      0                  356        0.116        0.000                      0                  356        2.125        0.000                       0                   375  
 
 
 ------------------------------------------------------------------------------------------------
@@ -202,24 +202,24 @@ Path Group    From Clock    To Clock
 From Clock:  clk
   To Clock:  clk
 
-Setup :            0  Failing Endpoints,  Worst Slack        0.260ns,  Total Violation        0.000ns
-Hold  :            0  Failing Endpoints,  Worst Slack        0.171ns,  Total Violation        0.000ns
+Setup :            0  Failing Endpoints,  Worst Slack        0.217ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.116ns,  Total Violation        0.000ns
 PW    :            0  Failing Endpoints,  Worst Slack        2.125ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.260ns  (required time - arrival time)
-  Source:                 gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[3]/C
+Slack (MET) :             0.217ns  (required time - arrival time)
+  Source:                 gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
   Destination:            gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]/D
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            6.211ns  (clk rise@6.211ns - clk rise@0.000ns)
-  Data Path Delay:        5.929ns  (logic 2.511ns (42.350%)  route 3.418ns (57.650%))
-  Logic Levels:           10  (CARRY4=5 LUT4=1 LUT5=1 LUT6=3)
+  Data Path Delay:        5.972ns  (logic 2.563ns (42.918%)  route 3.409ns (57.082%))
+  Logic Levels:           12  (CARRY4=6 LUT3=1 LUT5=2 LUT6=3)
   Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.924ns = ( 7.135 - 6.211 ) 
     Source Clock Delay      (SCD):    0.973ns
@@ -235,61 +235,66 @@ Slack (MET) :             0.260ns  (required time - arrival time)
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/u_range_red/clk
-    SLICE_X45Y49         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[3]/C
+    SLICE_X38Y46         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X45Y49         FDRE (Prop_fdre_C_Q)         0.456     1.429 f  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[3]/Q
-                         net (fo=3, routed)           1.012     2.441    gen_arch_f.u_core/u_range_red/sel0[2]
-    SLICE_X47Y50         LUT6 (Prop_lut6_I3_O)        0.124     2.565 f  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][4]_srl6___gen_arch_f.u_core_gen_micro_r_i_5/O
-                         net (fo=1, routed)           0.315     2.880    gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][4]_srl6___gen_arch_f.u_core_gen_micro_r_i_5_n_0
-    SLICE_X46Y52         LUT6 (Prop_lut6_I3_O)        0.124     3.004 r  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][4]_srl6___gen_arch_f.u_core_gen_micro_r_i_2/O
-                         net (fo=4, routed)           0.842     3.846    gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][4]_srl6___gen_arch_f.u_core_gen_micro_r_i_2_n_0
-    SLICE_X46Y51         LUT5 (Prop_lut5_I0_O)        0.150     3.996 r  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][2]_srl6___gen_arch_f.u_core_gen_micro_r_i_1/O
-                         net (fo=23, routed)          0.806     4.802    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.k_s0b[2]
-    SLICE_X47Y52         LUT6 (Prop_lut6_I3_O)        0.328     5.130 r  gen_arch_f.u_core/u_range_red/g0_b5/O
-                         net (fo=1, routed)           0.443     5.573    gen_arch_f.u_core/u_range_red/g0_b5_n_0
-    SLICE_X48Y51         LUT4 (Prop_lut4_I2_O)        0.124     5.697 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[7]_i_4/O
-                         net (fo=1, routed)           0.000     5.697    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[7]_i_4_n_0
-    SLICE_X48Y51         CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.550     6.247 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.247    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1_n_0
-    SLICE_X48Y52         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.361 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.361    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1_n_0
-    SLICE_X48Y53         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.475 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.475    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1_n_0
-    SLICE_X48Y54         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.589 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.589    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]_i_1_n_0
-    SLICE_X48Y55         CARRY4 (Prop_carry4_CI_O[3])
-                                                      0.313     6.902 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]_i_1/O[3]
-                         net (fo=1, routed)           0.000     6.902    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_s0b[23]
-    SLICE_X48Y55         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]/D
+    SLICE_X38Y46         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/Q
+                         net (fo=4, routed)           0.750     2.241    gen_arch_f.u_core/u_range_red/sel0[3]
+    SLICE_X37Y46         LUT6 (Prop_lut6_I3_O)        0.124     2.365 f  gen_arch_f.u_core/u_range_red/g0_b20_i_3/O
+                         net (fo=1, routed)           0.287     2.653    gen_arch_f.u_core/u_range_red/g0_b20_i_3_n_0
+    SLICE_X39Y46         LUT5 (Prop_lut5_I0_O)        0.124     2.777 f  gen_arch_f.u_core/u_range_red/g0_b20_i_2/O
+                         net (fo=1, routed)           0.403     3.180    gen_arch_f.u_core/u_range_red/g0_b20_i_2_n_0
+    SLICE_X39Y47         LUT6 (Prop_lut6_I5_O)        0.124     3.304 r  gen_arch_f.u_core/u_range_red/g0_b20_i_1/O
+                         net (fo=24, routed)          0.619     3.923    gen_arch_f.u_core/u_range_red/g0_b20_i_1_n_0
+    SLICE_X36Y48         LUT5 (Prop_lut5_I1_O)        0.124     4.047 r  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][2]_srl6___gen_arch_f.u_core_gen_micro_r_i_1/O
+                         net (fo=23, routed)          0.898     4.945    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.k_s0b[2]
+    SLICE_X39Y48         LUT6 (Prop_lut6_I3_O)        0.124     5.069 f  gen_arch_f.u_core/u_range_red/g0_b0/O
+                         net (fo=1, routed)           0.451     5.519    gen_arch_f.u_core/u_range_red/g0_b0_n_0
+    SLICE_X39Y49         LUT3 (Prop_lut3_I0_O)        0.124     5.643 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[3]_i_5/O
+                         net (fo=1, routed)           0.000     5.643    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[3]_i_5_n_0
+    SLICE_X39Y49         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     6.175 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     6.176    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[3]_i_1_n_0
+    SLICE_X39Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.290 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.290    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1_n_0
+    SLICE_X39Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.404 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.404    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1_n_0
+    SLICE_X39Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.518 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.518    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1_n_0
+    SLICE_X39Y53         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.632 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.632    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]_i_1_n_0
+    SLICE_X39Y54         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313     6.945 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]_i_1/O[3]
+                         net (fo=1, routed)           0.000     6.945    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_s0b[23]
+    SLICE_X39Y54         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        6.211     6.211 r  
                                                       0.000     6.211 r  clk (IN)
                          net (fo=374, unset)          0.924     7.135    gen_arch_f.u_core/u_range_red/clk
-    SLICE_X48Y55         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]/C
+    SLICE_X39Y54         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]/C
                          clock pessimism              0.000     7.135    
                          clock uncertainty           -0.035     7.100    
-    SLICE_X48Y55         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]
+    SLICE_X39Y54         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]
   -------------------------------------------------------------------
                          required time                          7.162    
-                         arrival time                          -6.902    
+                         arrival time                          -6.945    
   -------------------------------------------------------------------
-                         slack                                  0.260    
+                         slack                                  0.217    
 
-Slack (MET) :             0.396ns  (required time - arrival time)
-  Source:                 gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][9]/C
+Slack (MET) :             0.371ns  (required time - arrival time)
+  Source:                 gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][4]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][17]/D
+  Destination:            gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][18]/D
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            6.211ns  (clk rise@6.211ns - clk rise@0.000ns)
-  Data Path Delay:        5.793ns  (logic 2.970ns (51.265%)  route 2.823ns (48.735%))
-  Logic Levels:           8  (CARRY4=5 LUT4=2 LUT6=1)
+  Data Path Delay:        5.818ns  (logic 2.882ns (49.534%)  route 2.936ns (50.466%))
+  Logic Levels:           9  (CARRY4=6 LUT4=2 LUT6=1)
   Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.924ns = ( 7.135 - 6.211 ) 
     Source Clock Delay      (SCD):    0.973ns
@@ -305,193 +310,60 @@ Slack (MET) :             0.396ns  (required time - arrival time)
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/clk
-    SLICE_X41Y62         FDRE                                         r  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][9]/C
+    SLICE_X43Y64         FDRE                                         r  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X41Y62         FDRE (Prop_fdre_C_Q)         0.456     1.429 f  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][9]/Q
-                         net (fo=9, routed)           0.816     2.245    gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1]_1[9]
-    SLICE_X42Y63         LUT4 (Prop_lut4_I0_O)        0.124     2.369 r  gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_14/O
-                         net (fo=1, routed)           0.474     2.843    gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_14_n_0
-    SLICE_X42Y64         CARRY4 (Prop_carry4_CYINIT_O[3])
-                                                      0.662     3.505 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][7]_i_13/O[3]
-                         net (fo=1, routed)           0.450     3.955    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][7]_i_13_n_4
-    SLICE_X44Y63         LUT6 (Prop_lut6_I0_O)        0.307     4.262 r  gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_11/O
-                         net (fo=5, routed)           0.746     5.009    gen_arch_f.u_core/gen_micro[1].x1_s[4]
-    SLICE_X43Y62         LUT4 (Prop_lut4_I1_O)        0.150     5.159 r  gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_4/O
-                         net (fo=1, routed)           0.337     5.495    gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_4_n_0
-    SLICE_X43Y64         CARRY4 (Prop_carry4_DI[1]_CO[3])
-                                                      0.709     6.204 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][7]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.204    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][7]_i_1_n_0
-    SLICE_X43Y65         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.318 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][11]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.318    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][11]_i_1_n_0
-    SLICE_X43Y66         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.432 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][15]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.432    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][15]_i_1_n_0
-    SLICE_X43Y67         CARRY4 (Prop_carry4_CI_O[1])
-                                                      0.334     6.766 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][19]_i_1/O[1]
-                         net (fo=1, routed)           0.000     6.766    gen_arch_f.u_core/gen_micro[1].y_nxt[17]
-    SLICE_X43Y67         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][17]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk rise edge)        6.211     6.211 r  
-                                                      0.000     6.211 r  clk (IN)
-                         net (fo=374, unset)          0.924     7.135    gen_arch_f.u_core/clk
-    SLICE_X43Y67         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][17]/C
-                         clock pessimism              0.000     7.135    
-                         clock uncertainty           -0.035     7.100    
-    SLICE_X43Y67         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][17]
-  -------------------------------------------------------------------
-                         required time                          7.162    
-                         arrival time                          -6.766    
-  -------------------------------------------------------------------
-                         slack                                  0.396    
-
-Slack (MET) :             0.405ns  (required time - arrival time)
-  Source:                 gen_arch_f.u_core/d_bus_pipe_reg[0][0]/C
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][18]/D
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            6.211ns  (clk rise@6.211ns - clk rise@0.000ns)
-  Data Path Delay:        5.784ns  (logic 3.095ns (53.511%)  route 2.689ns (46.489%))
-  Logic Levels:           10  (CARRY4=5 LUT4=2 LUT5=1 LUT6=2)
-  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.924ns = ( 7.135 - 6.211 ) 
-    Source Clock Delay      (SCD):    0.973ns
-    Clock Pessimism Removal (CPR):    0.000ns
-  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Total Input Jitter      (TIJ):    0.000ns
-    Discrete Jitter          (DJ):    0.000ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk rise edge)        0.000     0.000 r  
-                                                      0.000     0.000 r  clk (IN)
-                         net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/clk
-    SLICE_X36Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X36Y61         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/Q
-                         net (fo=70, routed)          0.787     2.278    gen_arch_f.u_core/d_bus_pipe_reg_n_0_[0][0]
-    SLICE_X39Y61         LUT4 (Prop_lut4_I1_O)        0.124     2.402 r  gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_22/O
-                         net (fo=1, routed)           0.332     2.734    gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_22_n_0
-    SLICE_X38Y61         CARRY4 (Prop_carry4_CYINIT_O[3])
-                                                      0.662     3.396 r  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][8]_i_20/O[3]
-                         net (fo=1, routed)           0.294     3.690    gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][8]_i_20_n_4
-    SLICE_X39Y60         LUT6 (Prop_lut6_I3_O)        0.307     3.997 r  gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_13/O
-                         net (fo=3, routed)           0.462     4.459    gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_13_n_0
-    SLICE_X39Y60         LUT5 (Prop_lut5_I4_O)        0.124     4.583 r  gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_12/O
-                         net (fo=2, routed)           0.463     5.045    gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_12_n_0
-    SLICE_X40Y61         LUT4 (Prop_lut4_I3_O)        0.124     5.169 r  gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_4/O
-                         net (fo=2, routed)           0.351     5.521    gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_4_n_0
-    SLICE_X41Y61         LUT6 (Prop_lut6_I0_O)        0.124     5.645 r  gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_8/O
-                         net (fo=1, routed)           0.000     5.645    gen_arch_f.u_core/gen_micro[0].x_pipe[1][8]_i_8_n_0
-    SLICE_X41Y61         CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.550     6.195 r  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][8]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.195    gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][8]_i_1_n_0
-    SLICE_X41Y62         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.309 r  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][12]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.309    gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][12]_i_1_n_0
-    SLICE_X41Y63         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.423 r  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][16]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.423    gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][16]_i_1_n_0
-    SLICE_X41Y64         CARRY4 (Prop_carry4_CI_O[1])
-                                                      0.334     6.757 r  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][19]_i_1/O[1]
-                         net (fo=1, routed)           0.000     6.757    gen_arch_f.u_core/gen_micro[0].x_nxt[18]
-    SLICE_X41Y64         FDRE                                         r  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][18]/D
+    SLICE_X43Y64         FDRE (Prop_fdre_C_Q)         0.456     1.429 r  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][4]/Q
+                         net (fo=67, routed)          0.888     2.317    gen_arch_f.u_core/gen_micro[1].dk[1]
+    SLICE_X44Y65         LUT4 (Prop_lut4_I2_O)        0.124     2.441 r  gen_arch_f.u_core/gen_micro[1].x_pipe[2][8]_i_19/O
+                         net (fo=1, routed)           0.353     2.794    gen_arch_f.u_core/gen_micro[1].x_pipe[2][8]_i_19_n_0
+    SLICE_X42Y66         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.595     3.389 r  gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][8]_i_17/CO[3]
+                         net (fo=1, routed)           0.000     3.389    gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][8]_i_17_n_0
+    SLICE_X42Y67         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     3.608 r  gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][12]_i_17/O[0]
+                         net (fo=1, routed)           0.430     4.038    gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][12]_i_17_n_7
+    SLICE_X44Y67         LUT6 (Prop_lut6_I3_O)        0.295     4.333 r  gen_arch_f.u_core/gen_micro[1].x_pipe[2][8]_i_11/O
+                         net (fo=5, routed)           0.697     5.030    gen_arch_f.u_core/gen_micro[1].x_pipe[2][8]_i_11_n_0
+    SLICE_X41Y63         LUT4 (Prop_lut4_I1_O)        0.124     5.154 r  gen_arch_f.u_core/gen_micro[1].x_pipe[2][8]_i_4/O
+                         net (fo=1, routed)           0.569     5.722    gen_arch_f.u_core/gen_micro[1].x_pipe[2][8]_i_4_n_0
+    SLICE_X40Y63         CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.507     6.229 r  gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][8]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.229    gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][8]_i_1_n_0
+    SLICE_X40Y64         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.343 r  gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][12]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.343    gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][12]_i_1_n_0
+    SLICE_X40Y65         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.457 r  gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][16]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.457    gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][16]_i_1_n_0
+    SLICE_X40Y66         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     6.791 r  gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][19]_i_1/O[1]
+                         net (fo=1, routed)           0.000     6.791    gen_arch_f.u_core/gen_micro[1].x_nxt[18]
+    SLICE_X40Y66         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][18]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        6.211     6.211 r  
                                                       0.000     6.211 r  clk (IN)
                          net (fo=374, unset)          0.924     7.135    gen_arch_f.u_core/clk
-    SLICE_X41Y64         FDRE                                         r  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][18]/C
+    SLICE_X40Y66         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][18]/C
                          clock pessimism              0.000     7.135    
                          clock uncertainty           -0.035     7.100    
-    SLICE_X41Y64         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][18]
+    SLICE_X40Y66         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/gen_micro[1].x_pipe_reg[2][18]
   -------------------------------------------------------------------
                          required time                          7.162    
-                         arrival time                          -6.757    
+                         arrival time                          -6.791    
   -------------------------------------------------------------------
-                         slack                                  0.405    
+                         slack                                  0.371    
 
-Slack (MET) :             0.417ns  (required time - arrival time)
-  Source:                 gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][9]/C
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][19]/D
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            6.211ns  (clk rise@6.211ns - clk rise@0.000ns)
-  Data Path Delay:        5.772ns  (logic 2.949ns (51.087%)  route 2.823ns (48.913%))
-  Logic Levels:           8  (CARRY4=5 LUT4=2 LUT6=1)
-  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.924ns = ( 7.135 - 6.211 ) 
-    Source Clock Delay      (SCD):    0.973ns
-    Clock Pessimism Removal (CPR):    0.000ns
-  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Total Input Jitter      (TIJ):    0.000ns
-    Discrete Jitter          (DJ):    0.000ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk rise edge)        0.000     0.000 r  
-                                                      0.000     0.000 r  clk (IN)
-                         net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/clk
-    SLICE_X41Y62         FDRE                                         r  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][9]/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X41Y62         FDRE (Prop_fdre_C_Q)         0.456     1.429 f  gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1][9]/Q
-                         net (fo=9, routed)           0.816     2.245    gen_arch_f.u_core/gen_micro[0].x_pipe_reg[1]_1[9]
-    SLICE_X42Y63         LUT4 (Prop_lut4_I0_O)        0.124     2.369 r  gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_14/O
-                         net (fo=1, routed)           0.474     2.843    gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_14_n_0
-    SLICE_X42Y64         CARRY4 (Prop_carry4_CYINIT_O[3])
-                                                      0.662     3.505 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][7]_i_13/O[3]
-                         net (fo=1, routed)           0.450     3.955    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][7]_i_13_n_4
-    SLICE_X44Y63         LUT6 (Prop_lut6_I0_O)        0.307     4.262 r  gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_11/O
-                         net (fo=5, routed)           0.746     5.009    gen_arch_f.u_core/gen_micro[1].x1_s[4]
-    SLICE_X43Y62         LUT4 (Prop_lut4_I1_O)        0.150     5.159 r  gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_4/O
-                         net (fo=1, routed)           0.337     5.495    gen_arch_f.u_core/gen_micro[1].y_pipe[2][7]_i_4_n_0
-    SLICE_X43Y64         CARRY4 (Prop_carry4_DI[1]_CO[3])
-                                                      0.709     6.204 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][7]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.204    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][7]_i_1_n_0
-    SLICE_X43Y65         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.318 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][11]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.318    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][11]_i_1_n_0
-    SLICE_X43Y66         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.432 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][15]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.432    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][15]_i_1_n_0
-    SLICE_X43Y67         CARRY4 (Prop_carry4_CI_O[3])
-                                                      0.313     6.745 r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][19]_i_1/O[3]
-                         net (fo=1, routed)           0.000     6.745    gen_arch_f.u_core/gen_micro[1].y_nxt[19]
-    SLICE_X43Y67         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][19]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk rise edge)        6.211     6.211 r  
-                                                      0.000     6.211 r  clk (IN)
-                         net (fo=374, unset)          0.924     7.135    gen_arch_f.u_core/clk
-    SLICE_X43Y67         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][19]/C
-                         clock pessimism              0.000     7.135    
-                         clock uncertainty           -0.035     7.100    
-    SLICE_X43Y67         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/gen_micro[1].y_pipe_reg[2][19]
-  -------------------------------------------------------------------
-                         required time                          7.162    
-                         arrival time                          -6.745    
-  -------------------------------------------------------------------
-                         slack                                  0.417    
-
-Slack (MET) :             0.464ns  (required time - arrival time)
-  Source:                 gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[3]/C
+Slack (MET) :             0.421ns  (required time - arrival time)
+  Source:                 gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
   Destination:            gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]/D
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            6.211ns  (clk rise@6.211ns - clk rise@0.000ns)
-  Data Path Delay:        5.725ns  (logic 2.307ns (40.296%)  route 3.418ns (59.704%))
-  Logic Levels:           9  (CARRY4=4 LUT4=1 LUT5=1 LUT6=3)
+  Data Path Delay:        5.768ns  (logic 2.359ns (40.899%)  route 3.409ns (59.101%))
+  Logic Levels:           11  (CARRY4=5 LUT3=1 LUT5=2 LUT6=3)
   Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.924ns = ( 7.135 - 6.211 ) 
     Source Clock Delay      (SCD):    0.973ns
@@ -507,47 +379,190 @@ Slack (MET) :             0.464ns  (required time - arrival time)
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/u_range_red/clk
-    SLICE_X45Y49         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[3]/C
+    SLICE_X38Y46         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X45Y49         FDRE (Prop_fdre_C_Q)         0.456     1.429 f  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[3]/Q
-                         net (fo=3, routed)           1.012     2.441    gen_arch_f.u_core/u_range_red/sel0[2]
-    SLICE_X47Y50         LUT6 (Prop_lut6_I3_O)        0.124     2.565 f  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][4]_srl6___gen_arch_f.u_core_gen_micro_r_i_5/O
-                         net (fo=1, routed)           0.315     2.880    gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][4]_srl6___gen_arch_f.u_core_gen_micro_r_i_5_n_0
-    SLICE_X46Y52         LUT6 (Prop_lut6_I3_O)        0.124     3.004 r  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][4]_srl6___gen_arch_f.u_core_gen_micro_r_i_2/O
-                         net (fo=4, routed)           0.842     3.846    gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][4]_srl6___gen_arch_f.u_core_gen_micro_r_i_2_n_0
-    SLICE_X46Y51         LUT5 (Prop_lut5_I0_O)        0.150     3.996 r  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][2]_srl6___gen_arch_f.u_core_gen_micro_r_i_1/O
-                         net (fo=23, routed)          0.806     4.802    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.k_s0b[2]
-    SLICE_X47Y52         LUT6 (Prop_lut6_I3_O)        0.328     5.130 r  gen_arch_f.u_core/u_range_red/g0_b5/O
-                         net (fo=1, routed)           0.443     5.573    gen_arch_f.u_core/u_range_red/g0_b5_n_0
-    SLICE_X48Y51         LUT4 (Prop_lut4_I2_O)        0.124     5.697 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[7]_i_4/O
-                         net (fo=1, routed)           0.000     5.697    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[7]_i_4_n_0
-    SLICE_X48Y51         CARRY4 (Prop_carry4_S[1]_CO[3])
-                                                      0.550     6.247 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.247    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1_n_0
-    SLICE_X48Y52         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.361 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.361    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1_n_0
-    SLICE_X48Y53         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     6.475 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1/CO[3]
-                         net (fo=1, routed)           0.000     6.475    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1_n_0
-    SLICE_X48Y54         CARRY4 (Prop_carry4_CI_O[0])
-                                                      0.223     6.698 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]_i_1/O[0]
-                         net (fo=1, routed)           0.000     6.698    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_s0b[16]
-    SLICE_X48Y54         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]/D
+    SLICE_X38Y46         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/Q
+                         net (fo=4, routed)           0.750     2.241    gen_arch_f.u_core/u_range_red/sel0[3]
+    SLICE_X37Y46         LUT6 (Prop_lut6_I3_O)        0.124     2.365 f  gen_arch_f.u_core/u_range_red/g0_b20_i_3/O
+                         net (fo=1, routed)           0.287     2.653    gen_arch_f.u_core/u_range_red/g0_b20_i_3_n_0
+    SLICE_X39Y46         LUT5 (Prop_lut5_I0_O)        0.124     2.777 f  gen_arch_f.u_core/u_range_red/g0_b20_i_2/O
+                         net (fo=1, routed)           0.403     3.180    gen_arch_f.u_core/u_range_red/g0_b20_i_2_n_0
+    SLICE_X39Y47         LUT6 (Prop_lut6_I5_O)        0.124     3.304 r  gen_arch_f.u_core/u_range_red/g0_b20_i_1/O
+                         net (fo=24, routed)          0.619     3.923    gen_arch_f.u_core/u_range_red/g0_b20_i_1_n_0
+    SLICE_X36Y48         LUT5 (Prop_lut5_I1_O)        0.124     4.047 r  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][2]_srl6___gen_arch_f.u_core_gen_micro_r_i_1/O
+                         net (fo=23, routed)          0.898     4.945    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.k_s0b[2]
+    SLICE_X39Y48         LUT6 (Prop_lut6_I3_O)        0.124     5.069 f  gen_arch_f.u_core/u_range_red/g0_b0/O
+                         net (fo=1, routed)           0.451     5.519    gen_arch_f.u_core/u_range_red/g0_b0_n_0
+    SLICE_X39Y49         LUT3 (Prop_lut3_I0_O)        0.124     5.643 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[3]_i_5/O
+                         net (fo=1, routed)           0.000     5.643    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[3]_i_5_n_0
+    SLICE_X39Y49         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     6.175 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     6.176    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[3]_i_1_n_0
+    SLICE_X39Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.290 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.290    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1_n_0
+    SLICE_X39Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.404 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.404    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1_n_0
+    SLICE_X39Y52         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.518 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.518    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1_n_0
+    SLICE_X39Y53         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.223     6.741 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]_i_1/O[0]
+                         net (fo=1, routed)           0.000     6.741    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_s0b[16]
+    SLICE_X39Y53         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        6.211     6.211 r  
                                                       0.000     6.211 r  clk (IN)
                          net (fo=374, unset)          0.924     7.135    gen_arch_f.u_core/u_range_red/clk
-    SLICE_X48Y54         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]/C
+    SLICE_X39Y53         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]/C
                          clock pessimism              0.000     7.135    
                          clock uncertainty           -0.035     7.100    
-    SLICE_X48Y54         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]
+    SLICE_X39Y53         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[16]
   -------------------------------------------------------------------
                          required time                          7.162    
-                         arrival time                          -6.698    
+                         arrival time                          -6.741    
   -------------------------------------------------------------------
-                         slack                                  0.464    
+                         slack                                  0.421    
+
+Slack (MET) :             0.424ns  (required time - arrival time)
+  Source:                 gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Destination:            gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.211ns  (clk rise@6.211ns - clk rise@0.000ns)
+  Data Path Delay:        5.765ns  (logic 2.356ns (40.868%)  route 3.409ns (59.132%))
+  Logic Levels:           10  (CARRY4=4 LUT3=1 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 7.135 - 6.211 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/u_range_red/clk
+    SLICE_X38Y46         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y46         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/Q
+                         net (fo=4, routed)           0.750     2.241    gen_arch_f.u_core/u_range_red/sel0[3]
+    SLICE_X37Y46         LUT6 (Prop_lut6_I3_O)        0.124     2.365 f  gen_arch_f.u_core/u_range_red/g0_b20_i_3/O
+                         net (fo=1, routed)           0.287     2.653    gen_arch_f.u_core/u_range_red/g0_b20_i_3_n_0
+    SLICE_X39Y46         LUT5 (Prop_lut5_I0_O)        0.124     2.777 f  gen_arch_f.u_core/u_range_red/g0_b20_i_2/O
+                         net (fo=1, routed)           0.403     3.180    gen_arch_f.u_core/u_range_red/g0_b20_i_2_n_0
+    SLICE_X39Y47         LUT6 (Prop_lut6_I5_O)        0.124     3.304 r  gen_arch_f.u_core/u_range_red/g0_b20_i_1/O
+                         net (fo=24, routed)          0.619     3.923    gen_arch_f.u_core/u_range_red/g0_b20_i_1_n_0
+    SLICE_X36Y48         LUT5 (Prop_lut5_I1_O)        0.124     4.047 r  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][2]_srl6___gen_arch_f.u_core_gen_micro_r_i_1/O
+                         net (fo=23, routed)          0.898     4.945    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.k_s0b[2]
+    SLICE_X39Y48         LUT6 (Prop_lut6_I3_O)        0.124     5.069 f  gen_arch_f.u_core/u_range_red/g0_b0/O
+                         net (fo=1, routed)           0.451     5.519    gen_arch_f.u_core/u_range_red/g0_b0_n_0
+    SLICE_X39Y49         LUT3 (Prop_lut3_I0_O)        0.124     5.643 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[3]_i_5/O
+                         net (fo=1, routed)           0.000     5.643    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[3]_i_5_n_0
+    SLICE_X39Y49         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     6.175 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     6.176    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[3]_i_1_n_0
+    SLICE_X39Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.290 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.290    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1_n_0
+    SLICE_X39Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.404 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.404    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1_n_0
+    SLICE_X39Y52         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     6.738 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1/O[1]
+                         net (fo=1, routed)           0.000     6.738    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_s0b[13]
+    SLICE_X39Y52         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[13]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.211     6.211 r  
+                                                      0.000     6.211 r  clk (IN)
+                         net (fo=374, unset)          0.924     7.135    gen_arch_f.u_core/u_range_red/clk
+    SLICE_X39Y52         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[13]/C
+                         clock pessimism              0.000     7.135    
+                         clock uncertainty           -0.035     7.100    
+    SLICE_X39Y52         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[13]
+  -------------------------------------------------------------------
+                         required time                          7.162    
+                         arrival time                          -6.738    
+  -------------------------------------------------------------------
+                         slack                                  0.424    
+
+Slack (MET) :             0.445ns  (required time - arrival time)
+  Source:                 gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Destination:            gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            6.211ns  (clk rise@6.211ns - clk rise@0.000ns)
+  Data Path Delay:        5.744ns  (logic 2.335ns (40.652%)  route 3.409ns (59.348%))
+  Logic Levels:           10  (CARRY4=4 LUT3=1 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 7.135 - 6.211 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/u_range_red/clk
+    SLICE_X38Y46         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y46         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.thermo_s0a_reg[4]/Q
+                         net (fo=4, routed)           0.750     2.241    gen_arch_f.u_core/u_range_red/sel0[3]
+    SLICE_X37Y46         LUT6 (Prop_lut6_I3_O)        0.124     2.365 f  gen_arch_f.u_core/u_range_red/g0_b20_i_3/O
+                         net (fo=1, routed)           0.287     2.653    gen_arch_f.u_core/u_range_red/g0_b20_i_3_n_0
+    SLICE_X39Y46         LUT5 (Prop_lut5_I0_O)        0.124     2.777 f  gen_arch_f.u_core/u_range_red/g0_b20_i_2/O
+                         net (fo=1, routed)           0.403     3.180    gen_arch_f.u_core/u_range_red/g0_b20_i_2_n_0
+    SLICE_X39Y47         LUT6 (Prop_lut6_I5_O)        0.124     3.304 r  gen_arch_f.u_core/u_range_red/g0_b20_i_1/O
+                         net (fo=24, routed)          0.619     3.923    gen_arch_f.u_core/u_range_red/g0_b20_i_1_n_0
+    SLICE_X36Y48         LUT5 (Prop_lut5_I1_O)        0.124     4.047 r  gen_arch_f.u_core/u_range_red/gen_micro[2].exp_k_pipe_reg[3][2]_srl6___gen_arch_f.u_core_gen_micro_r_i_1/O
+                         net (fo=23, routed)          0.898     4.945    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.k_s0b[2]
+    SLICE_X39Y48         LUT6 (Prop_lut6_I3_O)        0.124     5.069 f  gen_arch_f.u_core/u_range_red/g0_b0/O
+                         net (fo=1, routed)           0.451     5.519    gen_arch_f.u_core/u_range_red/g0_b0_n_0
+    SLICE_X39Y49         LUT3 (Prop_lut3_I0_O)        0.124     5.643 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[3]_i_5/O
+                         net (fo=1, routed)           0.000     5.643    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b[3]_i_5_n_0
+    SLICE_X39Y49         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     6.175 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[3]_i_1/CO[3]
+                         net (fo=1, routed)           0.001     6.176    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[3]_i_1_n_0
+    SLICE_X39Y50         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.290 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.290    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[7]_i_1_n_0
+    SLICE_X39Y51         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     6.404 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1/CO[3]
+                         net (fo=1, routed)           0.000     6.404    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]_i_1_n_0
+    SLICE_X39Y52         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313     6.717 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]_i_1/O[3]
+                         net (fo=1, routed)           0.000     6.717    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_s0b[15]
+    SLICE_X39Y52         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        6.211     6.211 r  
+                                                      0.000     6.211 r  clk (IN)
+                         net (fo=374, unset)          0.924     7.135    gen_arch_f.u_core/u_range_red/clk
+    SLICE_X39Y52         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]/C
+                         clock pessimism              0.000     7.135    
+                         clock uncertainty           -0.035     7.100    
+    SLICE_X39Y52         FDRE (Setup_fdre_C_D)        0.062     7.162    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[15]
+  -------------------------------------------------------------------
+                         required time                          7.162    
+                         arrival time                          -6.717    
+  -------------------------------------------------------------------
+                         slack                                  0.445    
 
 
 
@@ -555,15 +570,55 @@ Slack (MET) :             0.464ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.171ns  (arrival time - required time)
-  Source:                 gen_arch_f.u_core/d_bus_pipe_reg[0][7]/C
+Slack (MET) :             0.116ns  (arrival time - required time)
+  Source:                 gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][7]/D
+  Destination:            gen_arch_f.u_core/gen_micro[1].neg_r_pipe_reg[2]_srl4___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_out_reg_r/D
+                            (rising edge-triggered cell SRL16E clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.254ns  (logic 0.141ns (55.481%)  route 0.113ns (44.519%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/u_range_red/clk
+    SLICE_X39Y54         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X39Y54         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[23]/Q
+                         net (fo=18, routed)          0.113     0.664    gen_arch_f.u_core/gen_rr_thresh_3stg.r_neg_s0c
+    SLICE_X36Y55         SRL16E                                       r  gen_arch_f.u_core/gen_micro[1].neg_r_pipe_reg[2]_srl4___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_out_reg_r/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
+    SLICE_X36Y55         SRL16E                                       r  gen_arch_f.u_core/gen_micro[1].neg_r_pipe_reg[2]_srl4___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_out_reg_r/CLK
+                         clock pessimism              0.000     0.432    
+    SLICE_X36Y55         SRL16E (Hold_srl16e_CLK_D)
+                                                      0.117     0.549    gen_arch_f.u_core/gen_micro[1].neg_r_pipe_reg[2]_srl4___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_out_reg_r
+  -------------------------------------------------------------------
+                         required time                         -0.549    
+                         arrival time                           0.664    
+  -------------------------------------------------------------------
+                         slack                                  0.116    
+
+Slack (MET) :             0.157ns  (arrival time - required time)
+  Source:                 gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][7]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Destination:            gen_arch_f.u_core/gen_micro[1].d_bus_pipe_reg[2][7]/D
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
   Path Group:             clk
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.259ns  (logic 0.141ns (54.442%)  route 0.118ns (45.558%))
+  Data Path Delay:        0.251ns  (logic 0.141ns (56.174%)  route 0.110ns (43.826%))
   Logic Levels:           0  
   Clock Path Skew:        0.022ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.432ns
@@ -575,157 +630,34 @@ Slack (MET) :             0.171ns  (arrival time - required time)
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
-    SLICE_X48Y57         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][7]/C
+    SLICE_X39Y61         FDRE                                         r  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][7]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X48Y57         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  gen_arch_f.u_core/d_bus_pipe_reg[0][7]/Q
-                         net (fo=1, routed)           0.118     0.669    gen_arch_f.u_core/d_bus_pipe_reg_n_0_[0][7]
-    SLICE_X49Y57         FDRE                                         r  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][7]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk rise edge)        0.000     0.000 r  
-                                                      0.000     0.000 r  clk (IN)
-                         net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
-    SLICE_X49Y57         FDRE                                         r  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][7]/C
-                         clock pessimism              0.000     0.432    
-    SLICE_X49Y57         FDRE (Hold_fdre_C_D)         0.066     0.498    gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][7]
-  -------------------------------------------------------------------
-                         required time                         -0.498    
-                         arrival time                           0.669    
-  -------------------------------------------------------------------
-                         slack                                  0.171    
-
-Slack (MET) :             0.179ns  (arrival time - required time)
-  Source:                 gen_arch_f.u_core/gen_micro[3].exp_k_pipe_reg[4][0]_gen_arch_f.u_core_gen_micro_r_0/C
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            gen_arch_f.u_core/exp_k_out_reg[0]/D
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Path Group:             clk
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.291ns  (logic 0.209ns (71.796%)  route 0.082ns (28.204%))
-  Logic Levels:           1  (LUT2=1)
-  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    0.432ns
-    Source Clock Delay      (SCD):    0.410ns
-    Clock Pessimism Removal (CPR):    -0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk rise edge)        0.000     0.000 r  
-                                                      0.000     0.000 r  clk (IN)
-                         net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
-    SLICE_X46Y55         FDRE                                         r  gen_arch_f.u_core/gen_micro[3].exp_k_pipe_reg[4][0]_gen_arch_f.u_core_gen_micro_r_0/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X46Y55         FDRE (Prop_fdre_C_Q)         0.164     0.574 r  gen_arch_f.u_core/gen_micro[3].exp_k_pipe_reg[4][0]_gen_arch_f.u_core_gen_micro_r_0/Q
-                         net (fo=1, routed)           0.082     0.656    gen_arch_f.u_core/gen_micro[3].exp_k_pipe_reg[4][0]_gen_arch_f.u_core_gen_micro_r_0_n_0
-    SLICE_X47Y55         LUT2 (Prop_lut2_I0_O)        0.045     0.701 r  gen_arch_f.u_core/gen_micro_gate__10/O
-                         net (fo=1, routed)           0.000     0.701    gen_arch_f.u_core/gen_micro_gate__10_n_0
-    SLICE_X47Y55         FDRE                                         r  gen_arch_f.u_core/exp_k_out_reg[0]/D
+    SLICE_X39Y61         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][7]/Q
+                         net (fo=1, routed)           0.110     0.661    gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg_n_0_[1][7]
+    SLICE_X39Y61         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].d_bus_pipe_reg[2][7]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
-    SLICE_X47Y55         FDRE                                         r  gen_arch_f.u_core/exp_k_out_reg[0]/C
+    SLICE_X39Y61         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].d_bus_pipe_reg[2][7]/C
                          clock pessimism              0.000     0.432    
-    SLICE_X47Y55         FDRE (Hold_fdre_C_D)         0.091     0.523    gen_arch_f.u_core/exp_k_out_reg[0]
+    SLICE_X39Y61         FDRE (Hold_fdre_C_D)         0.072     0.504    gen_arch_f.u_core/gen_micro[1].d_bus_pipe_reg[2][7]
   -------------------------------------------------------------------
-                         required time                         -0.523    
-                         arrival time                           0.701    
+                         required time                         -0.504    
+                         arrival time                           0.661    
   -------------------------------------------------------------------
-                         slack                                  0.179    
+                         slack                                  0.157    
 
-Slack (MET) :             0.181ns  (arrival time - required time)
-  Source:                 gen_arch_f.u_core/gen_micro_r/C
+Slack (MET) :             0.166ns  (arrival time - required time)
+  Source:                 gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.mode_s0b_reg/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            gen_arch_f.u_core/gen_micro[3].quad_pipe_reg[4][1]/D
+  Destination:            gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.mode_out_reg/D
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
   Path Group:             clk
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.310ns  (logic 0.213ns (68.789%)  route 0.097ns (31.211%))
-  Logic Levels:           1  (LUT2=1)
-  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    0.432ns
-    Source Clock Delay      (SCD):    0.410ns
-    Clock Pessimism Removal (CPR):    -0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk rise edge)        0.000     0.000 r  
-                                                      0.000     0.000 r  clk (IN)
-                         net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
-    SLICE_X50Y57         FDRE                                         r  gen_arch_f.u_core/gen_micro_r/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X50Y57         FDRE (Prop_fdre_C_Q)         0.164     0.574 r  gen_arch_f.u_core/gen_micro_r/Q
-                         net (fo=3, routed)           0.097     0.671    gen_arch_f.u_core/gen_micro_r_n_0
-    SLICE_X51Y57         LUT2 (Prop_lut2_I1_O)        0.049     0.720 r  gen_arch_f.u_core/gen_micro_gate__1/O
-                         net (fo=1, routed)           0.000     0.720    gen_arch_f.u_core/gen_micro_gate__1_n_0
-    SLICE_X51Y57         FDRE                                         r  gen_arch_f.u_core/gen_micro[3].quad_pipe_reg[4][1]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk rise edge)        0.000     0.000 r  
-                                                      0.000     0.000 r  clk (IN)
-                         net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
-    SLICE_X51Y57         FDRE                                         r  gen_arch_f.u_core/gen_micro[3].quad_pipe_reg[4][1]/C
-                         clock pessimism              0.000     0.432    
-    SLICE_X51Y57         FDRE (Hold_fdre_C_D)         0.107     0.539    gen_arch_f.u_core/gen_micro[3].quad_pipe_reg[4][1]
-  -------------------------------------------------------------------
-                         required time                         -0.539    
-                         arrival time                           0.720    
-  -------------------------------------------------------------------
-                         slack                                  0.181    
-
-Slack (MET) :             0.183ns  (arrival time - required time)
-  Source:                 gen_arch_f.u_core/valid_pipe_reg_r/C
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            gen_arch_f.u_core/gen_micro[3].neg_r_pipe_reg[4]/D
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Path Group:             clk
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.296ns  (logic 0.227ns (76.806%)  route 0.069ns (23.194%))
-  Logic Levels:           1  (LUT2=1)
-  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
-    Destination Clock Delay (DCD):    0.432ns
-    Source Clock Delay      (SCD):    0.410ns
-    Clock Pessimism Removal (CPR):    -0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk rise edge)        0.000     0.000 r  
-                                                      0.000     0.000 r  clk (IN)
-                         net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
-    SLICE_X51Y57         FDRE                                         r  gen_arch_f.u_core/valid_pipe_reg_r/C
-  -------------------------------------------------------------------    -------------------
-    SLICE_X51Y57         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/valid_pipe_reg_r/Q
-                         net (fo=2, routed)           0.069     0.607    gen_arch_f.u_core/valid_pipe_reg_r_n_0
-    SLICE_X51Y57         LUT2 (Prop_lut2_I1_O)        0.099     0.706 r  gen_arch_f.u_core/gen_micro_gate__0/O
-                         net (fo=1, routed)           0.000     0.706    gen_arch_f.u_core/gen_micro_gate__0_n_0
-    SLICE_X51Y57         FDRE                                         r  gen_arch_f.u_core/gen_micro[3].neg_r_pipe_reg[4]/D
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk rise edge)        0.000     0.000 r  
-                                                      0.000     0.000 r  clk (IN)
-                         net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
-    SLICE_X51Y57         FDRE                                         r  gen_arch_f.u_core/gen_micro[3].neg_r_pipe_reg[4]/C
-                         clock pessimism              0.000     0.432    
-    SLICE_X51Y57         FDRE (Hold_fdre_C_D)         0.091     0.523    gen_arch_f.u_core/gen_micro[3].neg_r_pipe_reg[4]
-  -------------------------------------------------------------------
-                         required time                         -0.523    
-                         arrival time                           0.706    
-  -------------------------------------------------------------------
-                         slack                                  0.183    
-
-Slack (MET) :             0.183ns  (arrival time - required time)
-  Source:                 th_reg_reg[3]/C
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.x_s0a_reg[8]/D
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Path Group:             clk
-  Path Type:              Hold (Min at Fast Process Corner)
-  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.277ns  (logic 0.141ns (50.911%)  route 0.136ns (49.089%))
+  Data Path Delay:        0.257ns  (logic 0.141ns (54.828%)  route 0.116ns (45.172%))
   Logic Levels:           0  
   Clock Path Skew:        0.022ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.432ns
@@ -736,25 +668,108 @@ Slack (MET) :             0.183ns  (arrival time - required time)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=374, unset)          0.410     0.410    clk
-    SLICE_X40Y51         FDRE                                         r  th_reg_reg[3]/C
+                         net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/u_range_red/clk
+    SLICE_X41Y54         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.mode_s0b_reg/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X40Y51         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  th_reg_reg[3]/Q
-                         net (fo=16, routed)          0.136     0.687    gen_arch_f.u_core/u_range_red/th_reg[3]
-    SLICE_X43Y51         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.x_s0a_reg[8]/D
+    SLICE_X41Y54         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.mode_s0b_reg/Q
+                         net (fo=1, routed)           0.116     0.667    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.mode_s0b
+    SLICE_X41Y54         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.mode_out_reg/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/u_range_red/clk
-    SLICE_X43Y51         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.x_s0a_reg[8]/C
+    SLICE_X41Y54         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.mode_out_reg/C
                          clock pessimism              0.000     0.432    
-    SLICE_X43Y51         FDRE (Hold_fdre_C_D)         0.072     0.504    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.x_s0a_reg[8]
+    SLICE_X41Y54         FDRE (Hold_fdre_C_D)         0.070     0.502    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.mode_out_reg
   -------------------------------------------------------------------
-                         required time                         -0.504    
-                         arrival time                           0.687    
+                         required time                         -0.502    
+                         arrival time                           0.667    
   -------------------------------------------------------------------
-                         slack                                  0.183    
+                         slack                                  0.166    
+
+Slack (MET) :             0.172ns  (arrival time - required time)
+  Source:                 gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][6]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Destination:            gen_arch_f.u_core/gen_micro[1].d_bus_pipe_reg[2][6]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.253ns  (logic 0.141ns (55.730%)  route 0.112ns (44.270%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
+    SLICE_X39Y61         FDRE                                         r  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X39Y61         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][6]/Q
+                         net (fo=1, routed)           0.112     0.663    gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg_n_0_[1][6]
+    SLICE_X38Y62         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].d_bus_pipe_reg[2][6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
+    SLICE_X38Y62         FDRE                                         r  gen_arch_f.u_core/gen_micro[1].d_bus_pipe_reg[2][6]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X38Y62         FDRE (Hold_fdre_C_D)         0.059     0.491    gen_arch_f.u_core/gen_micro[1].d_bus_pipe_reg[2][6]
+  -------------------------------------------------------------------
+                         required time                         -0.491    
+                         arrival time                           0.663    
+  -------------------------------------------------------------------
+                         slack                                  0.172    
+
+Slack (MET) :             0.175ns  (arrival time - required time)
+  Source:                 gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Destination:            gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.u_out_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.330ns  (logic 0.250ns (75.734%)  route 0.080ns (24.266%))
+  Logic Levels:           2  (CARRY4=1 LUT2=1)
+  Clock Path Skew:        0.022ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.432ns
+    Source Clock Delay      (SCD):    0.410ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/u_range_red/clk
+    SLICE_X39Y51         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X39Y51         FDRE (Prop_fdre_C_Q)         0.141     0.551 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg[11]/Q
+                         net (fo=1, routed)           0.080     0.631    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.r_reg_s0b_reg_n_0_[11]
+    SLICE_X38Y51         LUT2 (Prop_lut2_I1_O)        0.045     0.676 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.u_out[11]_i_2/O
+                         net (fo=1, routed)           0.000     0.676    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.u_out[11]_i_2_n_0
+    SLICE_X38Y51         CARRY4 (Prop_carry4_S[3]_O[3])
+                                                      0.064     0.740 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.u_out_reg[11]_i_1/O[3]
+                         net (fo=1, routed)           0.000     0.740    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.u_out_reg[11]_i_1_n_4
+    SLICE_X38Y51         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.u_out_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/u_range_red/clk
+    SLICE_X38Y51         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.u_out_reg[11]/C
+                         clock pessimism              0.000     0.432    
+    SLICE_X38Y51         FDRE (Hold_fdre_C_D)         0.134     0.566    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.u_out_reg[11]
+  -------------------------------------------------------------------
+                         required time                         -0.566    
+                         arrival time                           0.740    
+  -------------------------------------------------------------------
+                         slack                                  0.175    
 
 
 
@@ -768,21 +783,21 @@ Period(ns):         6.211
 Sources:            { clk }
 
 Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
-Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X36Y61  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/C
-Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X37Y61  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/C
-Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X37Y61  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/C
-Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X44Y59  gen_arch_f.u_core/d_bus_pipe_reg[0][3]/C
-Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X44Y59  gen_arch_f.u_core/d_bus_pipe_reg[0][4]/C
-Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X46Y56  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][10]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
-Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X46Y56  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][11]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
-Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X50Y56  gen_arch_f.u_core/gen_micro[1].neg_r_pipe_reg[2]_srl4___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_out_reg_r/CLK
-Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X50Y55  gen_arch_f.u_core/gen_micro[1].quad_pipe_reg[2][0]_srl5___gen_arch_f.u_core_valid_pipe_reg_r/CLK
-Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X50Y55  gen_arch_f.u_core/gen_micro[1].quad_pipe_reg[2][1]_srl5___gen_arch_f.u_core_valid_pipe_reg_r/CLK
-High Pulse Width  Slow    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X46Y56  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][10]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
-High Pulse Width  Fast    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X46Y56  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][10]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
-High Pulse Width  Slow    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X46Y56  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][11]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
-High Pulse Width  Fast    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X46Y56  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][11]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
-High Pulse Width  Slow    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X50Y56  gen_arch_f.u_core/gen_micro[1].neg_r_pipe_reg[2]_srl4___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_out_reg_r/CLK
+Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X47Y62  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/C
+Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X47Y62  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/C
+Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X47Y62  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/C
+Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X40Y57  gen_arch_f.u_core/d_bus_pipe_reg[0][3]/C
+Min Period        n/a     FDRE/C      n/a            1.000         6.211       5.211      SLICE_X40Y57  gen_arch_f.u_core/d_bus_pipe_reg[0][4]/C
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X36Y57  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][10]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X36Y57  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][11]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X36Y55  gen_arch_f.u_core/gen_micro[1].neg_r_pipe_reg[2]_srl4___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_out_reg_r/CLK
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X38Y55  gen_arch_f.u_core/gen_micro[1].quad_pipe_reg[2][0]_srl5___gen_arch_f.u_core_valid_pipe_reg_r/CLK
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.980         3.105       2.125      SLICE_X38Y55  gen_arch_f.u_core/gen_micro[1].quad_pipe_reg[2][1]_srl5___gen_arch_f.u_core_valid_pipe_reg_r/CLK
+High Pulse Width  Slow    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X36Y57  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][10]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
+High Pulse Width  Fast    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X36Y57  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][10]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
+High Pulse Width  Slow    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X36Y57  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][11]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
+High Pulse Width  Fast    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X36Y57  gen_arch_f.u_core/gen_micro[0].d_bus_pipe_reg[1][11]_srl2___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_s0a_reg_r/CLK
+High Pulse Width  Slow    SRL16E/CLK  n/a            0.980         3.106       2.126      SLICE_X36Y55  gen_arch_f.u_core/gen_micro[1].neg_r_pipe_reg[2]_srl4___gen_arch_f.u_core_u_range_red_gen_rr_thresh_3stg.valid_out_reg_r/CLK
 
 
 
@@ -818,17 +833,17 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/clk
-    SLICE_X36Y60         FDRE                                         r  gen_arch_f.u_core/valid_out_reg/C
+    SLICE_X46Y70         FDRE                                         r  gen_arch_f.u_core/valid_out_reg/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X36Y60         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/valid_out_reg/Q
+    SLICE_X46Y70         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/valid_out_reg/Q
                          net (fo=0)                   0.973     2.464    valid_out
                                                                       r  valid_out (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 gen_arch_f.u_core/x_out_reg[0]/C
+  Source:                 gen_arch_f.u_core/x_out_reg[10]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            x_out[0]
+  Destination:            x_out[10]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
@@ -845,17 +860,17 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/clk
-    SLICE_X54Y61         FDRE                                         r  gen_arch_f.u_core/x_out_reg[0]/C
+    SLICE_X36Y68         FDRE                                         r  gen_arch_f.u_core/x_out_reg[10]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X54Y61         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/x_out_reg[0]/Q
-                         net (fo=0)                   0.973     2.464    x_out[0]
-                                                                      r  x_out[0] (OUT)
+    SLICE_X36Y68         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/x_out_reg[10]/Q
+                         net (fo=0)                   0.973     2.464    x_out[10]
+                                                                      r  x_out[10] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 gen_arch_f.u_core/y_out_reg[0]/C
+  Source:                 gen_arch_f.u_core/x_out_reg[13]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            y_out[0]
+  Destination:            x_out[13]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
@@ -872,17 +887,17 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/clk
-    SLICE_X54Y61         FDRE                                         r  gen_arch_f.u_core/y_out_reg[0]/C
+    SLICE_X36Y68         FDRE                                         r  gen_arch_f.u_core/x_out_reg[13]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X54Y61         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/y_out_reg[0]/Q
-                         net (fo=0)                   0.973     2.464    y_out[0]
-                                                                      r  y_out[0] (OUT)
+    SLICE_X36Y68         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/x_out_reg[13]/Q
+                         net (fo=0)                   0.973     2.464    x_out[13]
+                                                                      r  x_out[13] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 gen_arch_f.u_core/y_out_reg[13]/C
+  Source:                 gen_arch_f.u_core/x_out_reg[15]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            y_out[13]
+  Destination:            x_out[15]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
@@ -899,17 +914,17 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/clk
-    SLICE_X54Y64         FDRE                                         r  gen_arch_f.u_core/y_out_reg[13]/C
+    SLICE_X32Y67         FDRE                                         r  gen_arch_f.u_core/x_out_reg[15]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X54Y64         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/y_out_reg[13]/Q
-                         net (fo=0)                   0.973     2.464    y_out[13]
-                                                                      r  y_out[13] (OUT)
+    SLICE_X32Y67         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/x_out_reg[15]/Q
+                         net (fo=0)                   0.973     2.464    x_out[15]
+                                                                      r  x_out[15] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 gen_arch_f.u_core/y_out_reg[1]/C
+  Source:                 gen_arch_f.u_core/x_out_reg[1]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            y_out[1]
+  Destination:            x_out[1]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
@@ -926,11 +941,11 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.973     0.973    gen_arch_f.u_core/clk
-    SLICE_X58Y61         FDRE                                         r  gen_arch_f.u_core/y_out_reg[1]/C
+    SLICE_X36Y67         FDRE                                         r  gen_arch_f.u_core/x_out_reg[1]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X58Y61         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/y_out_reg[1]/Q
-                         net (fo=0)                   0.973     2.464    y_out[1]
-                                                                      r  y_out[1] (OUT)
+    SLICE_X36Y67         FDRE (Prop_fdre_C_Q)         0.518     1.491 r  gen_arch_f.u_core/x_out_reg[1]/Q
+                         net (fo=0)                   0.973     2.464    x_out[1]
+                                                                      r  x_out[1] (OUT)
   -------------------------------------------------------------------    -------------------
 
 
@@ -959,9 +974,9 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
-    SLICE_X47Y55         FDRE                                         r  gen_arch_f.u_core/exp_k_out_reg[2]/C
+    SLICE_X43Y54         FDRE                                         r  gen_arch_f.u_core/exp_k_out_reg[2]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X47Y55         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/exp_k_out_reg[2]/Q
+    SLICE_X43Y54         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/exp_k_out_reg[2]/Q
                          net (fo=0)                   0.410     0.948    exp_k_out[2]
                                                                       r  exp_k_out[2] (OUT)
   -------------------------------------------------------------------    -------------------
@@ -986,9 +1001,9 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
-    SLICE_X47Y55         FDRE                                         r  gen_arch_f.u_core/exp_k_out_reg[4]/C
+    SLICE_X43Y54         FDRE                                         r  gen_arch_f.u_core/exp_k_out_reg[4]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X47Y55         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/exp_k_out_reg[4]/Q
+    SLICE_X43Y54         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/exp_k_out_reg[4]/Q
                          net (fo=0)                   0.410     0.948    exp_k_out[4]
                                                                       r  exp_k_out[4] (OUT)
   -------------------------------------------------------------------    -------------------
@@ -1013,17 +1028,17 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
-    SLICE_X56Y60         FDRE                                         r  gen_arch_f.u_core/x_out_reg[12]/C
+    SLICE_X33Y70         FDRE                                         r  gen_arch_f.u_core/x_out_reg[12]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X56Y60         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/x_out_reg[12]/Q
+    SLICE_X33Y70         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/x_out_reg[12]/Q
                          net (fo=0)                   0.410     0.948    x_out[12]
                                                                       r  x_out[12] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 gen_arch_f.u_core/x_out_reg[14]/C
+  Source:                 gen_arch_f.u_core/y_out_reg[14]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            x_out[14]
+  Destination:            y_out[14]
                             (output port)
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
@@ -1040,17 +1055,17 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
-    SLICE_X57Y63         FDRE                                         r  gen_arch_f.u_core/x_out_reg[14]/C
+    SLICE_X35Y70         FDRE                                         r  gen_arch_f.u_core/y_out_reg[14]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X57Y63         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/x_out_reg[14]/Q
-                         net (fo=0)                   0.410     0.948    x_out[14]
-                                                                      r  x_out[14] (OUT)
+    SLICE_X35Y70         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/y_out_reg[14]/Q
+                         net (fo=0)                   0.410     0.948    y_out[14]
+                                                                      r  y_out[14] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 gen_arch_f.u_core/x_out_reg[2]/C
+  Source:                 gen_arch_f.u_core/y_out_reg[2]/C
                             (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@3.105ns period=6.211ns})
-  Destination:            x_out[2]
+  Destination:            y_out[2]
                             (output port)
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
@@ -1067,11 +1082,11 @@ Slack:                    inf
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.410     0.410    gen_arch_f.u_core/clk
-    SLICE_X60Y61         FDRE                                         r  gen_arch_f.u_core/x_out_reg[2]/C
+    SLICE_X37Y66         FDRE                                         r  gen_arch_f.u_core/y_out_reg[2]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X60Y61         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/x_out_reg[2]/Q
-                         net (fo=0)                   0.410     0.948    x_out[2]
-                                                                      r  x_out[2] (OUT)
+    SLICE_X37Y66         FDRE (Prop_fdre_C_Q)         0.128     0.538 r  gen_arch_f.u_core/y_out_reg[2]/Q
+                         net (fo=0)                   0.410     0.948    y_out[2]
+                                                                      r  y_out[2] (OUT)
   -------------------------------------------------------------------    -------------------
 
 
@@ -1108,15 +1123,15 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 f  rst (IN)
                          net (fo=350, unset)          0.973     0.973    gen_arch_f.u_core/u_range_red/rst
-    SLICE_X46Y53         LUT6 (Prop_lut6_I3_O)        0.124     1.097 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a[0]_i_1/O
+    SLICE_X42Y52         LUT6 (Prop_lut6_I0_O)        0.124     1.097 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a[0]_i_1/O
                          net (fo=1, routed)           0.000     1.097    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a[0]_i_1_n_0
-    SLICE_X46Y53         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a_reg[0]/D
+    SLICE_X42Y52         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a_reg[0]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.924     0.924    gen_arch_f.u_core/u_range_red/clk
-    SLICE_X46Y53         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a_reg[0]/C
+    SLICE_X42Y52         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a_reg[0]/C
 
 Slack:                    inf
   Source:                 rst
@@ -1136,15 +1151,15 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 f  rst (IN)
                          net (fo=350, unset)          0.973     0.973    gen_arch_f.u_core/u_range_red/rst
-    SLICE_X46Y53         LUT6 (Prop_lut6_I3_O)        0.124     1.097 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a[1]_i_1/O
+    SLICE_X42Y52         LUT6 (Prop_lut6_I1_O)        0.124     1.097 r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a[1]_i_1/O
                          net (fo=1, routed)           0.000     1.097    gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a[1]_i_1_n_0
-    SLICE_X46Y53         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a_reg[1]/D
+    SLICE_X42Y52         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a_reg[1]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.924     0.924    gen_arch_f.u_core/u_range_red/clk
-    SLICE_X46Y53         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a_reg[1]/C
+    SLICE_X42Y52         FDRE                                         r  gen_arch_f.u_core/u_range_red/gen_rr_thresh_3stg.quad_s0a_reg[1]/C
 
 Slack:                    inf
   Source:                 rst
@@ -1164,13 +1179,13 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 r  rst (IN)
                          net (fo=350, unset)          0.973     0.973    gen_arch_f.u_core/rst
-    SLICE_X36Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/R
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.924     0.924    gen_arch_f.u_core/clk
-    SLICE_X36Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/C
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/C
 
 Slack:                    inf
   Source:                 rst
@@ -1190,13 +1205,13 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 r  rst (IN)
                          net (fo=350, unset)          0.973     0.973    gen_arch_f.u_core/rst
-    SLICE_X37Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/R
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.924     0.924    gen_arch_f.u_core/clk
-    SLICE_X37Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/C
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/C
 
 Slack:                    inf
   Source:                 rst
@@ -1216,13 +1231,13 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 r  rst (IN)
                          net (fo=350, unset)          0.973     0.973    gen_arch_f.u_core/rst
-    SLICE_X37Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/R
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.924     0.924    gen_arch_f.u_core/clk
-    SLICE_X37Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/C
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/C
 
 
 
@@ -1248,13 +1263,13 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 r  rst (IN)
                          net (fo=350, unset)          0.410     0.410    gen_arch_f.u_core/rst
-    SLICE_X36Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/R
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
-    SLICE_X36Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/C
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][0]/C
 
 Slack:                    inf
   Source:                 rst
@@ -1274,13 +1289,13 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 r  rst (IN)
                          net (fo=350, unset)          0.410     0.410    gen_arch_f.u_core/rst
-    SLICE_X37Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/R
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
-    SLICE_X37Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/C
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][1]/C
 
 Slack:                    inf
   Source:                 rst
@@ -1300,13 +1315,13 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 r  rst (IN)
                          net (fo=350, unset)          0.410     0.410    gen_arch_f.u_core/rst
-    SLICE_X37Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/R
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
-    SLICE_X37Y61         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/C
+    SLICE_X47Y62         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][2]/C
 
 Slack:                    inf
   Source:                 rst
@@ -1326,13 +1341,13 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 r  rst (IN)
                          net (fo=350, unset)          0.410     0.410    gen_arch_f.u_core/rst
-    SLICE_X44Y59         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][3]/R
+    SLICE_X40Y57         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][3]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
-    SLICE_X44Y59         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][3]/C
+    SLICE_X40Y57         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][3]/C
 
 Slack:                    inf
   Source:                 rst
@@ -1352,13 +1367,13 @@ Slack:                    inf
   -------------------------------------------------------------------    -------------------
                                                       0.000     0.000 r  rst (IN)
                          net (fo=350, unset)          0.410     0.410    gen_arch_f.u_core/rst
-    SLICE_X44Y59         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][4]/R
+    SLICE_X40Y57         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][4]/R
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
                          net (fo=374, unset)          0.432     0.432    gen_arch_f.u_core/clk
-    SLICE_X44Y59         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][4]/C
+    SLICE_X40Y57         FDRE                                         r  gen_arch_f.u_core/d_bus_pipe_reg[0][4]/C
 
 
 

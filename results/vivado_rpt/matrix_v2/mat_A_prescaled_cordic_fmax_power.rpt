@@ -1,9 +1,9 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date             : Tue Dec 22 16:07:11 2026
+| Date             : Sat Dec 26 14:12:47 2026
 | Host             : CQLZD-2024GTDZZ running 64-bit major release  (build 9200)
-| Command          : report_power -file e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/vivado_rpt/matrix_v2/_tmp_mat_A_prescaled_cordic_power.rpt
+| Command          : report_power -file e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/vivado_rpt/matrix_v2/mat_A_prescaled_cordic_fmax_power.rpt
 | Design           : ooc_unified_wrapper
 | Device           : xc7z020clg400-1
 | Design State     : routed
@@ -30,18 +30,18 @@ Table of Contents
 ----------
 
 +--------------------------+---------------------------------------------------------------------------------+
-| Total On-Chip Power (W)  | 0.186                                                                           |
+| Total On-Chip Power (W)  | 0.189                                                                           |
 | Design Power Budget (W)  | Unspecified*                                                                    |
 | Power Budget Margin (W)  | NA                                                                              |
-| Dynamic (W)              | 0.083                                                                           |
+| Dynamic (W)              | 0.085                                                                           |
 | Device Static (W)        | 0.104                                                                           |
 | Effective TJA (C/W)      | 11.5                                                                            |
-| Max Ambient (C)          | 82.9                                                                            |
-| Junction Temperature (C) | 27.1                                                                            |
+| Max Ambient (C)          | 82.8                                                                            |
+| Junction Temperature (C) | 27.2                                                                            |
 | Confidence Level         | Medium                                                                          |
 | Setting File             | ---                                                                             |
 | Simulation Activity File | e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/sim_logs/matrix_activity.saif |
-| Design Nets Matched      | 0%   (1/4857)                                                                   |
+| Design Nets Matched      | 0%   (1/4851)                                                                   |
 +--------------------------+---------------------------------------------------------------------------------+
 * Specify Design Power Budget using, set_operating_conditions -design_power_budget <value in Watts>
 
@@ -53,16 +53,16 @@ Table of Contents
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
 | Clocks                  |     0.016 |        3 |       --- |             --- |
-| Slice Logic             |     0.037 |     3528 |       --- |             --- |
-|   LUT as Logic          |     0.031 |     1907 |     53200 |            3.58 |
+| Slice Logic             |     0.037 |     3522 |       --- |             --- |
+|   LUT as Logic          |     0.031 |     1893 |     53200 |            3.56 |
 |   CARRY4                |     0.004 |      372 |     13300 |            2.80 |
-|   Register              |     0.002 |     1115 |    106400 |            1.05 |
+|   Register              |     0.002 |     1113 |    106400 |            1.05 |
 |   LUT as Shift Register |    <0.001 |       17 |     17400 |            0.10 |
-|   F7/F8 Muxes           |    <0.001 |        8 |     53200 |            0.02 |
+|   F7/F8 Muxes           |    <0.001 |        6 |     53200 |            0.01 |
 |   Others                |     0.000 |        6 |       --- |             --- |
-| Signals                 |     0.030 |     2302 |       --- |             --- |
+| Signals                 |     0.032 |     2306 |       --- |             --- |
 | Static Power            |     0.104 |          |           |                 |
-| Total                   |     0.186 |          |           |                 |
+| Total                   |     0.189 |          |           |                 |
 +-------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -72,7 +72,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.090 |       0.083 |      0.008 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.093 |       0.085 |      0.008 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -148,8 +148,8 @@ Table of Contents
 +---------------------+-----------+
 | Name                | Power (W) |
 +---------------------+-----------+
-| ooc_unified_wrapper |     0.083 |
-|   gen_arch_a.u_core |     0.081 |
+| ooc_unified_wrapper |     0.085 |
+|   gen_arch_a.u_core |     0.084 |
 |     u_range_red     |     0.003 |
 +---------------------+-----------+
 
