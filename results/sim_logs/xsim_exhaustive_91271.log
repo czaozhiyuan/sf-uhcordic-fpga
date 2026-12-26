@@ -1,0 +1,29 @@
+#-----------------------------------------------------------
+# xsim v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Sat Dec 26 13:42:38 2026
+# Process ID: 28008
+# Current directory: E:/Dev_kits/zynq_7020/sf_uhcordic_project/results/sim_logs/xsim_exh
+# Command line: xsim.exe -log e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/sim_logs/xsim_exhaustive_91271.log -mode tcl -source {xsim.dir/tb_exh_sim/xsim_script.tcl}
+# Log file: e:/Dev_kits/zynq_7020/sf_uhcordic_project/results/sim_logs/xsim_exhaustive_91271.log
+# Journal file: E:/Dev_kits/zynq_7020/sf_uhcordic_project/results/sim_logs/xsim_exh\xsim.jou
+#-----------------------------------------------------------
+INFO: [Common 17-1460] Use of init.tcl in F:/Xilinx/Vivado/2020.2/scripts/init.tcl is deprecated. Please use xsim_init.tcl 
+Sourcing tcl script 'F:/Xilinx/Vivado/2020.2/scripts/init.tcl'
+source xsim.dir/tb_exh_sim/xsim_script.tcl
+# xsim {tb_exh_sim} -autoloadwcfg -runall
+Vivado Simulator 2020.2
+Time resolution is 1 ps
+run -all
+================================================================
+EXHAUSTIVE 91,271-CODE REAL-RTL VERIFICATION SUMMARY
+  Config A (Pre-scaled CORDIC): 91271 / 91271 captured
+  Config B/C (PWL-64):          91271 / 91271 captured
+  Config E (SF Thresh 8c):      91271 / 91271 | Mismatches: 0
+  Config F (SF PipeThresh 9c):  91271 / 91271 | Mismatches: 0
+================================================================
+PASS: 100% BIT-EXACT ON ALL 91,271 REAL-RTL CODES (E & F)!
+$finish called at time : 913165 ns : File "e:/Dev_kits/zynq_7020/sf_uhcordic_project/tb/tb_exhaustive_rtl.v" Line 93
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Dec 26 13:42:46 2026...

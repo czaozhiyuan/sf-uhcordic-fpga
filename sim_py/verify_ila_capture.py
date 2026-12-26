@@ -21,7 +21,11 @@ def main():
     out_txt = os.path.join(root, "results", "sim_logs", "ax7020_hw_verify.txt")
 
     cfg = calibrate_bias(
-        SFUHCordicConfig(16, 12, 14, 5, 4, 3, "radix4_sd", True),
+        SFUHCordicConfig(
+            data_width=16, in_frac_bits=12, out_frac_bits=14,
+            M=5, K=4, guard_bits=3, scheme="radix4_sd",
+            rr_mode="threshold", round_mode="bias_aware"
+        ),
         n_samples=4096,
     )
     model = SFUHCordicModel(cfg)

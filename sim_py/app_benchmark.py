@@ -135,15 +135,15 @@ def main():
     out_dir = os.path.join(root, "results", "sim_logs")
     os.makedirs(out_dir, exist_ok=True)
 
-    # Optimal 16-bit config: radix4_sd, M=5, K=4, G=3
+    # Optimal 16-bit config: radix4_sd, M=5, K=4, G=3, exact ceil threshold RR
     cfg_nobias = SFUHCordicConfig(
         data_width=16, in_frac_bits=12, out_frac_bits=14,
-        M=5, K=4, guard_bits=3, scheme="radix4_sd", bias_comp=False
+        M=5, K=4, guard_bits=3, scheme="radix4_sd", rr_mode="threshold", round_mode="trunc"
     )
     cfg_bias = calibrate_bias(
         SFUHCordicConfig(
             data_width=16, in_frac_bits=12, out_frac_bits=14,
-            M=5, K=4, guard_bits=3, scheme="radix4_sd", bias_comp=True
+            M=5, K=4, guard_bits=3, scheme="radix4_sd", rr_mode="threshold", round_mode="bias_aware"
         ),
         n_samples=4096,
     )

@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Architectural Feature Comparison With Prior FPGA CORDIC Works}
+\label{tab:sota_arch}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lccccc}
+\toprule
+Work & Mode & Z-Free & Scale-Free & 0-DSP & Verified FPGA Notes \\
+\midrule
+\cite{aggarwal2016} (TVLSI'16) & C+H & No & No & Yes & Reconf.\ arch.\ ref. \\
+\cite{tang2020} (Elec.'20) & Circ & Yes & Yes & No (5) & 300 LUT, 3c, KU040 \\
+\cite{qin2022} (Sens.'22) & C+H & Yes & Yes & -- & 6c, 28 mW, K7-325T \\
+\cite{verma2023} (TVLSI'23) & Hyp & No & Yes & Yes & 4-stg folded, ZedBoard \\
+\cite{paramasivam2025} (Acc.'25) & Circ & No & Yes & Yes & 16b NSF, ZC706 \\
+\textbf{Proposed (E)} & \textbf{C+H} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{764 LUT, 8c, 161 MHz} \\
+\bottomrule
+\end{tabular}
+\end{table}

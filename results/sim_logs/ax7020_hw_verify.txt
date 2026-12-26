@@ -2,12 +2,13 @@
 AX7020 (xc7z020clg400-1) REAL SILICON ILA VERIFICATION REPORT
 ================================================================
 JTAG Target        : localhost:3121/xilinx_tcf/Digilent/210512180081
-FPGA Device        : xc7z020_1 (50 MHz onboard oscillator)
-ILA Core           : hw_ila_1 (1024-sample capture buffer)
+FPGA Device        : xc7z020_1 (50 MHz onboard oscillator, Config E RR_MODE=1 ceil thresholds)
+Bitstream SHA256   : 0B54F5BCBB9136A514FF2EC89692D5DE69A346880AEC97AFC9A829F24DFF1E34
+ILA Core           : hw_ila_1 (1024-sample capture buffer, boundary + mode-toggling + sweep)
 Pipeline Latency   : 8 clock cycles
 Total Checked      : 1016 samples
-  Circular Mode    : 504 samples ([-pi, +pi] sweep)
-  Hyperbolic Mode  : 512 samples ([-4, +4] sweep)
+  Circular Mode    : 464 samples ([-pi, +pi] sweep)
+  Hyperbolic Mode  : 552 samples ([-4, +4] sweep)
 Hardware Mismatches: 0
 Status             : PASS (100% BIT-EXACT ON REAL SILICON!)
 ================================================================

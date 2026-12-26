@@ -87,10 +87,10 @@ class SFUHCordicModel:
             k: int(round(k * math.log(2.0) * (1 << self.F_int)))
             for k in range(-12, 13)
         }
-        # Exact positive thresholds t_i = (i + 0.5) * ln(2) in F_in precision for i = 0..11
-        # |x| >= t_i => |k| >= i + 1 (12 parallel comparators, zero multipliers!)
+        # Exact positive thresholds t_i = ceil((i + 0.5) * ln(2) * 2^F_in) for i = 0..11
+        # Guarantees exact nearest-integer k = round(x/ln2) with >= comparison (0 violations across all 65,536 codes!)
         self.hyp_thresh_in: List[int] = [
-            int(round((i + 0.5) * math.log(2.0) * (1 << self.F_in)))
+            int(math.ceil((i + 0.5) * math.log(2.0) * (1 << self.F_in)))
             for i in range(12)
         ]
 
