@@ -4,6 +4,7 @@
 \label{tab:comparison}
 \footnotesize
 \setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccccccc}
 \toprule
 Architecture (16-bit Unified) & LUTs & FFs & DSP/BRAM & Core Cyc. & $f_{\max}$ (MHz) & Lat. (ns) & $\mathrm{ADP}_{\text{clk}}$ & $\mathrm{ADP}_{\text{lat}}$ & $P_{100}$ (mW) & SQNR (C/H, dB) \\
@@ -16,5 +17,6 @@ D: SF-UHCORDIC (CSD, 8c) & 772 & 336 & 0/0 & 8 & 109.3 & 73.2 & 7061 & 56.5 & 25
 F: SF-UHCORDIC (Pipe-Thresh, 9c) & 736 & 363 & 0/0 & 9 & 161.0 & 55.9 & 4571 & 41.1 & 25.0 & 91.41 / 86.37 \\
 \bottomrule
 \multicolumn{11}{l}{\scriptsize $\mathrm{ADP}_{\text{clk}}=\mathrm{LUT}\times T_{\text{clk}}$ (LUT$\cdot$ns); $\mathrm{ADP}_{\text{lat}}=\mathrm{LUT}\times\text{Lat.}$ (kLUT$\cdot$ns); $P_{100}$: Vivado estimated dynamic power at 100~MHz.}
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}

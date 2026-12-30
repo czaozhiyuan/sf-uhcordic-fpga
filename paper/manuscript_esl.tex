@@ -15,8 +15,9 @@
 \title{A DSP- and BRAM-Free Unified CORDIC With Radix-4 Residual Recoding for Embedded FPGAs}
 
 \author{Zhiyuan~Cao%
-\thanks{Manuscript received \today. (Corresponding author: Zhiyuan Cao.)}%
-\thanks{The author is with the Department of Electronic Engineering (GitHub: \texttt{github.com/czaozhiyuan/sf-uhcordic-fpga}).}}
+\thanks{Manuscript received \today.}%
+\thanks{The author is with the National Graduate College for Elite Engineers, University of Electronic Science and Technology of China, Chengdu 611731, China, and also with the No.~44 Research Institute of China Electronics Technology Group Corporation, Chongqing 400060, China (e-mail: czaozhiyuan@gmail.com).}%
+\thanks{RTL source and verification scripts are available at \texttt{https://github.com/czaozhiyuan/sf-uhcordic-fpga}.}}
 
 \maketitle
 
@@ -114,7 +115,7 @@ All six 16-bit configurations share an identical registered input boundary (\tex
 Three findings stand out from Table~\ref{tab:comparison} and Fig.~\ref{fig:results}c:
 \begin{enumerate}
     \item \textbf{vs.\ Pre-scaled Unified CORDIC (Config~A):} Even after pre-scaling removes both post-rotation DSP48 multipliers, Config~E cuts LUTs by \textbf{60.0\%} (764 vs.\ 1,910), FFs by \textbf{70.0\%} (334 vs.\ 1,113), core latency by \textbf{2.56$\times$} (49.7 vs.\ 127.3~ns), $\mathrm{ADP}_{\text{clk}}$ by \textbf{59.0\%}, $\mathrm{ADP}_{\text{lat}}$ by \textbf{6.41$\times$}, and $P_{100}$ by \textbf{54.0\%} (23 vs.\ 50~mW), with $+3.12$~dB higher circular SQNR (trading $-1.89$~dB in $\exp$ SQNR).
-    \item \textbf{vs.\ PWL-64 With and Without Dedicated Resources (Configs~B \& C):} When DSP48 and BRAM are available (Config~B), PWL-64 is smaller (460 LUTs, 2 DSP, 1 BRAM). Under the target \textbf{0-DSP / 0-BRAM constraint (Config~C)}, PWL-64 expands to 940 LUTs at 107.6~MHz; Config~E outperforms it by \textbf{18.7\% fewer LUTs}, \textbf{49.7\% higher $f_{\max}$}, \textbf{45.7\% lower $\mathrm{ADP}_{\text{clk}}$}, \textbf{13.1\% lower $\mathrm{ADP}_{\text{lat}}$}, lower $P_{100}$ (23 vs.\ 26~mW), and $+1.91$~dB higher circular SQNR (trading $+26.0\%$ FFs and $-2.83$~dB in $\exp$ SQNR).
+    \item \textbf{vs.\ PWL-64 With and Without Dedicated Resources (Configs~B \& C):} When DSP48 and BRAM are available (Config~B), PWL-64 is smaller (459 LUTs, 2 DSP, 1 BRAM). Under the target \textbf{0-DSP / 0-BRAM constraint (Config~C)}, PWL-64 expands to 940 LUTs at 107.6~MHz; Config~E outperforms it by \textbf{18.7\% fewer LUTs}, \textbf{49.7\% higher $f_{\max}$}, \textbf{45.7\% lower $\mathrm{ADP}_{\text{clk}}$}, \textbf{13.1\% lower $\mathrm{ADP}_{\text{lat}}$}, lower $P_{100}$ (23 vs.\ 26~mW), and $+1.91$~dB higher circular SQNR (trading $+26.0\%$ FFs and $-2.83$~dB in $\exp$ SQNR).
     \item \textbf{Frontend Optimization (Configs~D, E, F):} Ceiling-threshold comparison (E) beats CSD (D) by $+47.3\%$ in $f_{\max}$ and $-32.8\%$ in $\mathrm{ADP}_{\text{clk}}$ while eliminating all range-reduction violations. Adding a 3rd frontend stage (F, 9 cycles) saturates near 161.0~MHz because the remaining micro-rotation and lookup stages match the compressed 7-level frontend delay, confirming Config~E as the latency-optimal 8-cycle operating point.
 \end{enumerate}
 
